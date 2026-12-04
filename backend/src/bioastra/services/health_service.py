@@ -1,3 +1,4 @@
+import logging
 import math
 
 import numpy as np
@@ -10,6 +11,9 @@ from bioastra.repositories import (
     mission_config_repository,
 )
 from bioastra.services import ml_service
+
+logger = logging.getLogger(__name__)
+
 
 DISCLAIMER = "SIMULATED MISSION DECISION-SUPPORT ONLY - NOT FOR REAL CLINICAL USE."
 
@@ -39,6 +43,7 @@ def _to_float(value):
 # ---------------------------------------------------------------------
 
 def classify_indication(triage, drivers, latest, history):
+    """Heuristique de REPLI, utilisée seulement si le moteur ne propose rien."""
     base = pd.DataFrame(history[:-24] if len(history) > 48 else history)
 
     radiation_now = _to_float(latest.get("ambient_radiation_usv_hr"))
@@ -71,11 +76,42 @@ def classify_indication(triage, drivers, latest, history):
     return "Autonomic_Dehydration_Drift"
 
 
-def build_decision(triage, drivers, latest, history, inventory=None):
+def _resolve_protocol(option, protocols):
+    """Relie l'option du moteur (action_id, nom ou indication) à une ligne
+    de la table countermeasures."""
+    if isinstance(option, dict):
+        candidates = [option.get("action_id"), option.get("name"),
+                      option.get("indication")]
+    else:
+        candidates = [option]
+
+    wanted = {str(c).strip().lower() for c in candidates if c}
+    if not wanted:
+        return None
+
+    for protocol in protocols:
+        keys = {
+            str(protocol["action_id"]).lower(),
+            str(protocol["name"]).lower(),
+            str(protocol["indication"]).lower(),
+        }
+        if keys & wanted:
+            return protocol
+    return None
+
+
+def build_decision(triage, drivers, latest, history, inventory=None,
+                   engine_option=None):
+    """Décision de contre-mesure (l'humain valide, rien n'est appliqué ici).
+
+    Priorité : protocole proposé par le moteur (temporal.assess). Repli :
+    heuristique classify_indication. Le stock est toujours vérifié ici
+    (SQLite, ou inventory_override en simulation).
+    """
     if triage not in ("Advisory", "Critical"):
         return None
 
-    indication = classify_indication(triage, drivers, latest, history)
+    protocols = mission_config_repository.get_all_countermeasures()
 
     if inventory is None:
         inventory = {
@@ -83,24 +119,38 @@ def build_decision(triage, drivers, latest, history, inventory=None):
             for item in inventory_repository.get_all_inventory()
         }
 
-    for protocol in mission_config_repository.get_all_countermeasures():
-        if protocol["indication"] != indication:
-            continue
+    protocol = None
+    source = "heuristic_fallback"
 
-        resource = protocol["required_resource"]
-        enough = resource is None or inventory.get(resource, 0) >= protocol["units_per_use"]
+    if engine_option:
+        protocol = _resolve_protocol(engine_option, protocols)
+        if protocol is not None:
+            source = "engine"
+        else:
+            logger.warning(
+                "Option moteur '%s' absente de la table countermeasures : "
+                "repli sur l'heuristique.", engine_option)
 
-        return {
-            "indication": indication,
-            "action_id": protocol["action_id"],
-            "name": protocol["name"],
-            "required_resource": resource,
-            "units_per_use": protocol["units_per_use"],
-            "status": "available_for_review" if enough else "insufficient_stock",
-        }
+    if protocol is None:
+        indication = classify_indication(triage, drivers, latest, history)
+        protocol = next(
+            (p for p in protocols if p["indication"] == indication), None)
+        if protocol is None:
+            return {"indication": indication, "action_id": None,
+                    "status": "commander_review", "decision_source": source}
 
-    return {"indication": indication, "action_id": None,
-            "status": "commander_review"}
+    resource = protocol["required_resource"]
+    enough = resource is None or inventory.get(resource, 0) >= protocol["units_per_use"]
+
+    return {
+        "indication": protocol["indication"],
+        "action_id": protocol["action_id"],
+        "name": protocol["name"],
+        "required_resource": resource,
+        "units_per_use": protocol["units_per_use"],
+        "status": "available_for_review" if enough else "insufficient_stock",
+        "decision_source": source,
+    }
 
 
 # ---------------------------------------------------------------------
@@ -119,9 +169,18 @@ def assess_crew(crew_id, history_limit=1000):
                 "engine": None, "timestamp": None, "decision": None,
                 "disclaimer": DISCLAIMER}
 
-    results = ml_service.assess_rows(rows)
+    inventory = {
+        item["resource_id"]: item["available_quantity"]
+        for item in inventory_repository.get_all_inventory()
+    }
+
+    results = ml_service.assess_rows(rows, inventory=inventory)
     latest = results[-1]
-    decision = build_decision(latest["triage"], latest["drivers"], rows[-1], rows)
+    decision = build_decision(
+        latest["triage"], latest["drivers"], rows[-1], rows,
+        inventory=inventory,
+        engine_option=latest.get("protocol_option"),
+    )
 
     return {
         "crew_id": crew_id,

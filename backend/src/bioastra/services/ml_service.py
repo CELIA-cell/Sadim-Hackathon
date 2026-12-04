@@ -1,11 +1,18 @@
-"""ML integration: remote ML service first, local fallback otherwise."""
+"""Pont direct vers le moteur d'évaluation santé entraîné (engine/temporal.py).
+
+Importe `temporal.py` depuis `settings.ML_ENGINE_DIR`, charge le modèle gelé
+`settings.ML_MODEL_PATH`, et exécute `temporal.assess(frame, model=model)` en process.
+Propage aussi les colonnes de décision du moteur (protocole simulé + statut).
+"""
+
+import inspect
+import json
 import logging
 import math
-import time
-import warnings
+import sys
+import threading
+from pathlib import Path
 
-import httpx
-import numpy as np
 import pandas as pd
 
 from bioastra.core.config import settings
@@ -21,244 +28,210 @@ TARGETS = [
     "core_temp_c",
 ]
 
-# +1: an increase is adverse, -1: a decrease is adverse.
-DIRECTION = np.array([1.0, -1.0, 1.0, 1.0, -1.0, 1.0])
+_lock = threading.Lock()
+_temporal = None
+_model = None
 
-# Floors on residual noise (half of the ridge-model residual scales).
-NOISE_FLOOR = np.array([6.96, 3.17, 2.88, 1.56, 0.16, 0.073]) * 0.5
 
-ADVISORY_THRESHOLD = 1.4
-CRITICAL_THRESHOLD = 2.86
-FAMILY_MIN = 1.2          # a sensor family counts as "deviating" above this
-MIN_FAMILIES = 2          # independent families required to raise an alert
-CONFIRM_STEPS = 3
-MIN_BASELINE_ROWS = 288   # one day at 5-minute sampling
+def _load_engine():
+    global _temporal
+    if _temporal is not None:
+        return _temporal
 
-REMOTE_RETRY_SECONDS = 30
-_remote_retry_at = 0.0
+    with _lock:
+        if _temporal is not None:
+            return _temporal
+
+        engine_dir = str(Path(settings.ML_ENGINE_DIR).resolve())
+        if engine_dir not in sys.path:
+            sys.path.insert(0, engine_dir)
+
+        try:
+            import temporal
+        except ImportError as exc:
+            raise RuntimeError(
+                f"Impossible d'importer temporal.py depuis '{engine_dir}' (ML_ENGINE_DIR). "
+                "Vérifiez que ce dossier existe et contient temporal.py ainsi que ses modules associés."
+            ) from exc
+
+        if hasattr(temporal, "TARGETS") and list(temporal.TARGETS) != TARGETS:
+            raise RuntimeError(
+                f"temporal.TARGETS ({list(temporal.TARGETS)}) != TARGETS attendus ({TARGETS})."
+            )
+
+        _temporal = temporal
+        return _temporal
+
+
+def _load_model():
+    global _model
+    if _model is not None:
+        return _model
+
+    with _lock:
+        if _model is not None:
+            return _model
+
+        model_path = Path(settings.ML_MODEL_PATH).resolve()
+        if not model_path.exists():
+            raise RuntimeError(
+                f"Modèle temporel introuvable : '{model_path}' (ML_MODEL_PATH). "
+                "Générez temporal_model.json dans le dossier data/ avant de lancer l'évaluation."
+            )
+
+        model = json.loads(model_path.read_text(encoding="utf-8"))
+        if model.get("decision_version") != 2 or "joint_limit" not in model:
+            raise RuntimeError(
+                f"Modèle temporel incompatible dans '{model_path}' "
+                "(decision_version != 2 ou 'joint_limit' absent)."
+            )
+
+        _model = model
+        return _model
+
+
+def get_model():
+    """Modèle gelé (ou None s'il est indisponible). Utilisé par le forecast."""
+    try:
+        return _load_model()
+    except RuntimeError:
+        return None
 
 
 def _clean(value):
     if value is None:
         return None
-    value = float(value)
-    return value if math.isfinite(value) else None
-
-
-# ---------------------------------------------------------------------
-# Remote ML service
-# ---------------------------------------------------------------------
-
-def _call_remote(rows):
-    global _remote_retry_at
-
-    if time.monotonic() < _remote_retry_at:
-        return None
-
     try:
-        response = httpx.post(
-            f"{settings.ML_SERVICE_URL}/assess",
-            json={"rows": rows},
-            timeout=httpx.Timeout(10.0, connect=1.0),
-        )
-        response.raise_for_status()
-        results = response.json().get("results")
-
-        if not isinstance(results, list) or len(results) != len(rows):
-            logger.warning("ML service returned an unexpected payload")
-            _remote_retry_at = time.monotonic() + REMOTE_RETRY_SECONDS
-            return None
-
-        return results
-
-    except Exception as exc:
-        logger.info("ML service unavailable, using local fallback: %s", exc)
-        _remote_retry_at = time.monotonic() + REMOTE_RETRY_SECONDS
+        num = float(value)
+    except (TypeError, ValueError):
         return None
+    return num if math.isfinite(num) else None
 
 
-def _normalize_remote(item, row):
+def _clean_text(value):
+    """Texte propre ou None (gère None, NaN, chaînes vides)."""
+    if value is None:
+        return None
+    if isinstance(value, float) and math.isnan(value):
+        return None
+    text = str(value).strip()
+    if not text or text.lower() in ("nan", "none", "null"):
+        return None
+    return text
+
+
+def _insufficient(rows, reason=None):
+    if reason:
+        logger.error(reason)
+    return [
+        {
+            "timestamp": row["timestamp_utc"],
+            "crew_id": row["crew_id"],
+            "triage": "Insufficient",
+            "score": None,
+            "drivers": [],
+            "protocol_option": None,
+            "protocol_status": None,
+            "engine": "temporal_model_unavailable",
+        }
+        for row in rows
+    ]
+
+
+def _rows_to_frame(rows):
+    frame = pd.DataFrame(rows)
+    if "timestamp_utc" in frame.columns and "timestamp" not in frame.columns:
+        frame = frame.rename(columns={"timestamp_utc": "timestamp"})
+    return frame
+
+
+def _normalize(record):
     drivers = []
-
     for rank in (1, 2):
-        name = item.get(f"driver_{rank}")
+        name = record.get(f"driver_{rank}")
         if name:
-            drivers.append({
-                "variable": name,
-                "signed_z": _clean(item.get(f"signed_evidence_{rank}")),
-            })
+            drivers.append(
+                {
+                    "variable": name,
+                    "signed_z": _clean(record.get(f"signed_evidence_{rank}")),
+                }
+            )
+
+    timestamp = record["timestamp"]
+    if hasattr(timestamp, "strftime"):
+        timestamp = timestamp.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
     return {
-        "timestamp": item.get("timestamp", row["timestamp_utc"]),
-        "crew_id": item.get("crew_id", row["crew_id"]),
-        "triage": item.get("triage", "Insufficient"),
-        "score": _clean(item.get("score")),
+        "timestamp": timestamp,
+        "crew_id": str(record["crew_id"]),
+        "triage": str(record["triage"]),
+        "score": _clean(record.get("score")),
         "drivers": drivers,
-        "engine": "ml_service",
+        # Décision du moteur (peut être None selon la version de temporal.py)
+        "protocol_option": _clean_text(record.get("simulated_protocol_option")),
+        "protocol_status": _clean_text(record.get("protocol_status")),
+        "engine": "temporal_model",
     }
 
 
-# ---------------------------------------------------------------------
-# Local fallback engine
-# ---------------------------------------------------------------------
-
-def _insufficient(rows):
-    return [{
-        "timestamp": row["timestamp_utc"],
-        "crew_id": row["crew_id"],
-        "triage": "Insufficient",
-        "score": None,
-        "drivers": [],
-        "engine": "local_fallback",
-    } for row in rows]
+def _assess_kwargs(temporal, model, inventory):
+    kwargs = {"model": model}
+    if inventory is not None:
+        try:
+            if "inventory" in inspect.signature(temporal.assess).parameters:
+                kwargs["inventory"] = inventory
+        except (TypeError, ValueError):
+            pass
+    return kwargs
 
 
-def _assess_local(rows, n_baseline):
-    n = len(rows)
-    n_baseline = n - 24 if n_baseline is None else n_baseline
+def assess_rows(rows, n_baseline=None, inventory=None):
+    """Évalue une liste de lignes triées chronologiquement via engine/temporal.py.
 
-    if n_baseline < MIN_BASELINE_ROWS:
-        return _insufficient(rows)
-
-    df = pd.DataFrame(rows)
-    stamps = pd.to_datetime(df["timestamp_utc"], utc=True, errors="coerce")
-    values = df[TARGETS].apply(pd.to_numeric, errors="coerce")
-    hours = stamps.dt.hour.to_numpy()
-
-    # Expected value = personal median for that hour of day (baseline only).
-    base = values.iloc[:n_baseline].copy()
-    base["hour"] = hours[:n_baseline]
-    medians = base.groupby("hour")[TARGETS].median()
-    expected = medians.reindex(hours).to_numpy()
-
-    residual = values.to_numpy() - expected
-    base_residual = residual[:n_baseline]
-
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        centre = np.nanmedian(base_residual, axis=0)
-        sd = np.nanmedian(np.abs(base_residual - centre), axis=0) * 1.4826
-
-    sd = np.where(np.isfinite(sd), np.maximum(sd, NOISE_FLOOR), NOISE_FLOOR)
-
-    z = np.clip(residual / sd, -12, 12)
-    smooth = pd.DataFrame(z).rolling(12, min_periods=6).mean().to_numpy()
-
-    finite = np.isfinite(smooth)
-    count = finite.sum(axis=1)
-    squares = np.where(finite, smooth ** 2, 0.0)
-    score = np.sqrt(squares.sum(axis=1) / np.maximum(count, 1))
-
-    # --- Context evidence: low sleep or high radiation boosts the score ---
-    sleep = pd.to_numeric(df["sleep_hours_last_24h"], errors="coerce")
-    radiation = pd.to_numeric(df["ambient_radiation_usv_hr"], errors="coerce")
-
-    sleep_base = sleep.iloc[:n_baseline]
-    sleep_sd = max(float(sleep_base.std() or 0.0), 0.3)
-    sleep_dev = ((sleep_base.mean() - sleep) / sleep_sd).clip(lower=0)
-
-    rad_median = float(radiation.iloc[:n_baseline].median() or 0.0)
-    if rad_median > 0:
-        rad_dev = ((radiation / rad_median - 1.0) / 0.5).clip(lower=0)
-    else:
-        rad_dev = pd.Series(0.0, index=df.index)
-
-    context = (
-        pd.concat([sleep_dev, rad_dev], axis=1).max(axis=1)
-        .rolling(12, min_periods=1).mean().fillna(0.0).to_numpy()
-    )
-    score = score * (1.0 + 0.2 * np.minimum(context, 2.0))
-
-    score[count < 4] = np.nan
-
-    # --- Corroboration: >= MIN_FAMILIES independent sensor families ---
-    adverse_abs = np.abs(np.nan_to_num(smooth))
-    families = np.column_stack([
-        adverse_abs[:, [0, 1]].max(axis=1),   # cardiac (HR, HRV)
-        adverse_abs[:, [2, 3]].max(axis=1),   # blood pressure
-        adverse_abs[:, 4],                    # SpO2
-        adverse_abs[:, 5],                    # temperature
-    ])
-    corroborated = (families >= FAMILY_MIN).sum(axis=1) >= MIN_FAMILIES
-
-    raw = np.where(
-        np.isfinite(score),
-        np.where(score >= CRITICAL_THRESHOLD, 2,
-                 np.where(score >= ADVISORY_THRESHOLD, 1, 0)),
-        -1,
-    )
-    raw = np.where((raw > 0) & ~corroborated, 0, raw)
-
-    # A level must hold for CONFIRM_STEPS consecutive samples.
-    level = (
-        pd.Series(raw)
-        .rolling(CONFIRM_STEPS, min_periods=CONFIRM_STEPS)
-        .min()
-        .fillna(-1)
-        .astype(int)
-        .to_numpy()
-    )
-
-    labels = {-1: "Insufficient", 0: "Nominal", 1: "Advisory", 2: "Critical"}
-    adverse = np.nan_to_num(smooth) * DIRECTION
-    order = np.argsort(-np.abs(adverse), axis=1)[:, :2]
-
-    results = []
-    for i, row in enumerate(rows):
-        drivers = []
-        if level[i] >= 0 and count[i] >= 4:
-            for j in order[i]:
-                drivers.append({
-                    "variable": TARGETS[j],
-                    "signed_z": round(float(adverse[i, j]), 3),
-                })
-
-        results.append({
-            "timestamp": row["timestamp_utc"],
-            "crew_id": row["crew_id"],
-            "triage": labels[int(level[i])],
-            "score": _clean(score[i]),
-            "drivers": drivers,
-            "engine": "local_fallback",
-        })
-
-    return results
-
-
-# ---------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------
-
-def assess_rows(rows, n_baseline=None, use_remote=True):
-    """One normalized result per input row (rows sorted oldest -> newest).
-
-    n_baseline: number of leading rows treated as the clean personal
-    baseline by the local fallback (default: everything but the last 2 h).
+    `inventory` (dict resource_id -> quantité) n'est transmis au moteur que si
+    `temporal.assess` accepte un paramètre `inventory`.
     """
-
     if not rows:
         return []
 
-    if use_remote:
-        remote = _call_remote(rows)
-        if remote is not None:
-            return [_normalize_remote(item, row)
-                    for item, row in zip(remote, rows)]
+    try:
+        temporal = _load_engine()
+        model = _load_model()
+    except RuntimeError as exc:
+        return _insufficient(rows, reason=str(exc))
 
-    return _assess_local(rows, n_baseline)
+    try:
+        frame = _rows_to_frame(rows)
+        out = temporal.assess(frame, **_assess_kwargs(temporal, model, inventory))
+    except Exception as exc:
+        return _insufficient(
+            rows,
+            reason=f"Échec de l'évaluation par temporal.assess : {exc}",
+        )
+
+    records = out.to_dict("records") if hasattr(out, "to_dict") else list(out)
+    return [_normalize(record) for record in records]
 
 
 def ml_status():
+    engine_dir = str(Path(settings.ML_ENGINE_DIR).resolve())
+    model_path = str(Path(settings.ML_MODEL_PATH).resolve())
     try:
-        response = httpx.get(
-            f"{settings.ML_SERVICE_URL}/health",
-            timeout=httpx.Timeout(2.0, connect=1.0),
-        )
-        response.raise_for_status()
-        return {"remote_available": True, "url": settings.ML_SERVICE_URL}
-    except Exception:
+        _load_engine()
+        model = _load_model()
         return {
-            "remote_available": False,
-            "url": settings.ML_SERVICE_URL,
-            "fallback": "local_fallback",
+            "engine": "temporal_model",
+            "loaded": True,
+            "engine_dir": engine_dir,
+            "model_path": model_path,
+            "decision_version": model.get("decision_version"),
+            "threshold": model.get("threshold"),
+        }
+    except RuntimeError as exc:
+        return {
+            "engine": "temporal_model",
+            "loaded": False,
+            "engine_dir": engine_dir,
+            "model_path": model_path,
+            "error": str(exc),
         }

@@ -1,7 +1,11 @@
 """Stateless mission simulation: nothing here is written to the database."""
 import copy
 
-from bioastra.repositories import health_repository, mission_config_repository
+from bioastra.repositories import (
+    health_repository,
+    inventory_repository,
+    mission_config_repository,
+)
 from bioastra.services import health_service, live_dtn_service, ml_service
 
 BASELINE_ROWS = 576   # 48 h of clean history before the injection
@@ -82,7 +86,17 @@ def run_simulation(crew_id, scenario, link_profile_id="MARS_22M",
     rows = copy.deepcopy(rows)
     _inject(rows, scenario, BASELINE_ROWS, duration_steps)
 
-    results = ml_service.assess_rows(rows, n_baseline=BASELINE_ROWS)
+    # Inventaire effectif : override de test, sinon le stock réel en base.
+    if inventory is None:
+        effective_inventory = {
+            item["resource_id"]: item["available_quantity"]
+            for item in inventory_repository.get_all_inventory()
+        }
+    else:
+        effective_inventory = inventory
+
+    results = ml_service.assess_rows(
+        rows, n_baseline=BASELINE_ROWS, inventory=effective_inventory)
 
     timeline = []
     first_advisory = first_critical = None
@@ -110,7 +124,8 @@ def run_simulation(crew_id, scenario, link_profile_id="MARS_22M",
         result = results[decision_idx]
         decision = health_service.build_decision(
             result["triage"], result["drivers"], rows[decision_idx],
-            rows[:decision_idx + 1], inventory)
+            rows[:decision_idx + 1], effective_inventory,
+            engine_option=result.get("protocol_option"))
 
         payload = {"crew_id": crew_id, "level": result["triage"],
                    "score": result["score"], "drivers": result["drivers"],
