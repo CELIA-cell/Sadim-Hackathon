@@ -7,21 +7,10 @@
   border-bottom-color: var(--line);
 }
 .panel-end { color: var(--muted); }
-.eyebrow { color: var(--muted); }
-.bank-label, .bank-label span, .instrument-link, .trend-key, .scan-channels {
+.instrument-link, .trend-key, .scan-channels {
   display: flex;
   align-items: center;
 }
-.bank-label {
-  justify-content: space-between;
-  margin-bottom: 7px;
-  color: var(--muted);
-  font: 500 10px var(--mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.bank-label span { gap: 7px; }
-.bank-label span:last-child { color: var(--nominal); font-size: 9px; }
 .roster-strip { margin-bottom: 14px; }
 .roster-strip .roster-list { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; }
 .roster-strip .roster-entry {

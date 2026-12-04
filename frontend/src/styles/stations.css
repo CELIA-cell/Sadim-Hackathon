@@ -311,7 +311,7 @@ select {
   color: var(--muted);
 }
 .scenario-choice {
-  grid-template-columns: 60px 1fr 15px;
+  grid-template-columns: minmax(0, 1fr) 15px;
 }
 .scenario-choice[aria-pressed="true"],
 .packet-row[aria-pressed="true"] {
@@ -352,7 +352,7 @@ select {
   top: 7%;
 }
 .scan-subject img {
-  filter: hue-rotate(78deg) saturate(0.83) brightness(1.1);
+  filter: grayscale(1) brightness(1.1);
 }
 .signal-number {
   font-size: clamp(42px, 3.8vw, 60px);

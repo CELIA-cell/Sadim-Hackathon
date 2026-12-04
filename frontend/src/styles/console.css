@@ -6,30 +6,29 @@
 
 :root {
   color-scheme: dark;
-  /* Eclipsa mission brief: plum fields, lilac instrumentation and pearl text. */
-  --bg: #180824;
-  --plate: #231331;
-  --surface: #2b1939;
-  --line: #574364;
-  --faint: #3c2747;
-  --ink: #fcf4ff;
-  --muted: #d2c7d8;
-  --dim: #baabc5;
-  --accent: #e6b9f5;
-  --active: #402456;
-  --hover: #321b47;
-  --header: #351e46;
-  --inset: #1b0c27;
-  --edge: #8b709f;
-  --trace: #d7a7f6;
-  --nominal: #d2c7f5;
+  --bg: #000000;
+  --plate: #08090a;
+  --surface: #101214;
+  --line: #404449;
+  --faint: #2b2e31;
+  --ink: #f3f4f3;
+  --muted: #c7cbcd;
+  --dim: #a5abaf;
+  --accent: #d9dfe2;
+  --active: #202427;
+  --hover: #16191b;
+  --header: #131517;
+  --inset: #040506;
+  --edge: #777f85;
+  --trace: #b5c2c9;
+  --nominal: #b8d4c7;
   --warning: #f1c8a4;
   --critical: #ffa2bd;
-  --on-accent: #240f36;
-  --accent-soft: #f3d9ff;
-  --grid-line: #816f8d32;
-  --warning-surface: #3c2935;
-  --warning-edge: #926d64;
+  --on-accent: #101213;
+  --accent-soft: #e9ecee;
+  --grid-line: #89919832;
+  --warning-surface: #31291f;
+  --warning-edge: #806a51;
   --mono: "IBM Plex Mono", Consolas, monospace;
   --display: "Chakra Petch", "Bahnschrift", sans-serif;
   font-family: var(--display);
@@ -617,7 +616,7 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: hue-rotate(78deg) saturate(0.75) brightness(0.92);
+  filter: grayscale(1) brightness(0.92);
 }
 .magnified .scan-subject {
   transform: translateX(-50%) scale(1.5);

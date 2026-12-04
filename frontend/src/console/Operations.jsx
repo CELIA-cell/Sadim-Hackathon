@@ -49,7 +49,7 @@ export function MedicalBay({ state, dispatch, page, member }) {
       </div>
       {inventory ? (
         <section className="panel">
-          <PanelHead icon={Boxes} end="DECK B">
+          <PanelHead icon={Boxes}>
             Medical stores
           </PanelHead>
           <div className="plate-body">
@@ -141,7 +141,6 @@ export function MedicalBay({ state, dispatch, page, member }) {
               return (
                 <div className="record" key={p.name}>
                   <div className="record-meta">
-                    <span>PROTOCOL / 0{i + 1}</span>
                     <Badge value={status || "Ready"} />
                   </div>
                   <h3>{p.name}</h3>
@@ -190,7 +189,7 @@ export function Communications({ state, dispatch, earth }) {
   return (
     <div className="ops-grid">
       <section className="panel">
-        <PanelHead icon={Radio} end="DTN">
+        <PanelHead icon={Radio}>
           {earth ? "Ground receiver" : "Store-and-forward queue"}
         </PanelHead>
         <div className="plate-body">
@@ -226,7 +225,6 @@ export function Communications({ state, dispatch, earth }) {
           {detail && (
             <div className="record">
               <div className="record-meta">
-                <span>PACKET DETAIL</span>
                 <span>PKT–{detail.id}</span>
               </div>
               <h3>{detail.title}</h3>
@@ -257,7 +255,7 @@ export function Communications({ state, dispatch, earth }) {
         </div>
       </section>
       <section className="panel">
-        <PanelHead icon={Satellite} end="BSA–001">
+        <PanelHead icon={Satellite}>
           Relay control
         </PanelHead>
         <div className="plate-body">
@@ -332,24 +330,22 @@ export function Simulation({ state, dispatch, member }) {
   return (
     <div className="ops-grid">
       <section className="panel">
-        <PanelHead icon={FlaskConical} end="LOCAL">
+        <PanelHead icon={FlaskConical}>
           Scenario injector
         </PanelHead>
         <div className="plate-body">
-          {scenarios.map((x, i) => (
+          {scenarios.map((x) => (
             <button
               className="scenario-choice"
               key={x.id}
               aria-pressed={x.id === id}
               onClick={() => setId(x.id)}
             >
-              <span className="tiny">SIM–0{i + 1}</span>
               <strong>{x.name}</strong>
               <ArrowRight size={15} />
             </button>
           ))}
           <div className="record">
-            <h3>{s.name}</h3>
             <p>{s.text}</p>
             {id === "drift" && (
               <label className="field">

@@ -50,9 +50,8 @@ export function Roster({ state, dispatch, strip = false }) {
   return (
     <section className={"panel roster" + (strip ? " roster-strip" : "")} aria-label="Crew roster">
       {!strip && (
-      <PanelHead icon={Users} end="04">
-        Crew roster
-      </PanelHead>)}
+        <PanelHead icon={Users}>Crew roster</PanelHead>
+      )}
       <div className="roster-list">
         {state.crew.map((c) => (
           <button
@@ -65,9 +64,6 @@ export function Roster({ state, dispatch, strip = false }) {
           >
             <span className="crew-code">
               {strip ? c.id : "AST–0" + c.id}
-              {!strip && state.selected === c.id && (
-                <span className="selected-label">SELECTED</span>
-              )}
             </span>
             <strong>{c.name}</strong>
             <span className="crew-role">{c.role}</span>
@@ -78,9 +74,6 @@ export function Roster({ state, dispatch, strip = false }) {
           </button>
         ))}
       </div>
-      {!strip && <div className="roster-base">
-        <span className="sensor-led" />4 / 4 sensors linked
-      </div>}
     </section>
   );
 }
@@ -186,7 +179,6 @@ export function VitalPanel({ member, paused, setPaused }) {
             <div className="signal-label">
               <c.icon size={14} />
               {c.label}
-              <small>{c.code}</small>
             </div>
             <div className="signal-reading">
               <div className="signal-number">
@@ -227,16 +219,11 @@ export function BioScan({ member, alerts }) {
   const levels = sensorAlerts(alerts, member.id);
   return (
     <section className="panel bioscan">
-      <PanelHead icon={ScanLine} end={"AST–0" + member.id}>
+      <PanelHead icon={ScanLine}>
         Biometric scan
       </PanelHead>
       <div className="patient-plate"><strong>{member.name}</strong><Badge value={member.status} /></div>
       <div className={"scan-window " + (zoom ? "magnified" : "")}>
-        <div className="scan-mode">
-          <i />
-          ANTERIOR <span>/ AP</span>
-        </div>
-        <span className="axis-mark">Y +</span>
         <div className="scan-scale" />
         <div className="scan-subject">
           <img src={scan} alt="Anterior wireframe anatomical sensor map" />

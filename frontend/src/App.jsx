@@ -17,9 +17,7 @@ import {
   Cpu,
   FlaskConical,
   Globe2,
-  Layers3,
   Radio,
-  ShieldCheck,
   SquareActivity,
   Stethoscope,
 } from "lucide-react";
@@ -191,7 +189,6 @@ function Station() {
     ? "alert-bell-pending" + (openLevels.includes("Critical") ? " critical" : "")
     : undefined;
   const props = { state, dispatch, member, page, earth };
-  const monitoring = !earth && (!page || page === "crew-monitoring");
   let screen;
   if (earth && (!page || page === "mission-overview"))
     screen = <EarthOverview {...props} />;
@@ -215,16 +212,9 @@ function Station() {
         <div className="mast-inner">
           <div className="identity">
             <Brand />
-            <span className="brand-divider" />
-            <span className="system-name">
-              MEDICAL FLIGHT
-              <br />
-              SYSTEMS
-            </span>
           </div>
           <div className="mast-right">
             <div className="met">
-              <span>MISSION DAY</span>
               <b>
                 SOL{" "}
                 {String(42 + Math.floor(state.minute / 1440)).padStart(3, "0")}
@@ -263,37 +253,14 @@ function Station() {
       </nav>
       <main id="instruments" className="workspace">
         <div className="page-title">
-          <div>
-            <div className="eyebrow">
-              <i />
-              {earth
-                ? "GROUND MEDICAL OPERATIONS"
-                : "FLIGHT MEDICAL OPERATIONS"}
-              <span>/</span>
-              {earth ? "EARTH" : "DECK B"}
-            </div>
-            <h1>{title}</h1>
-          </div>
-          {earth && (
-            <div className="autonomy">
-              <span className="lamp" />
-              <span>Ground receiver</span>
-              <i className="bars" aria-hidden="true" />
-            </div>
-          )}
+          <h1>{title}</h1>
         </div>
-        {monitoring && <div className="bank-label"><span><SquareActivity size={14} /> Crew channels</span><span>04 / 04 LINKED</span></div>}
         {screen}
       </main>
       <footer className="station-footer">
         <div>
           <CircuitBoard size={15} />
-          <b>BIOASTRA OS</b>
-          <span>/</span> LOCAL SIMULATION
-        </div>
-        <div>
-          <Layers3 size={13} /> BSA-001 <span>/</span> <ShieldCheck size={13} />{" "}
-          {earth ? "EARTH MEDICAL" : "ONBOARD MEDICAL"}
+          Local simulation
         </div>
       </footer>
     </div>

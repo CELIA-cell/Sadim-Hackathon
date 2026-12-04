@@ -168,7 +168,7 @@ export function Assessment({ state, dispatch, member, page }) {
           </Link>
         </div>
         <section className="panel">
-          <PanelHead icon={ChartNoAxesCombined} end={"AST–0" + member.id}>
+          <PanelHead icon={ChartNoAxesCombined}>
             {page === "health-forecast"
               ? "Risk forecast"
               : page === "anomaly-detection"
@@ -247,7 +247,7 @@ export function Assessment({ state, dispatch, member, page }) {
         <Baselines member={member} />
         {page === "anomaly-detection" && (
           <section className="panel">
-            <PanelHead icon={Activity} end="DECK B">Cabin environment</PanelHead>
+            <PanelHead icon={Activity}>Cabin environment</PanelHead>
             <div className="plate-body metric-strip">
               <div><span>AMBIENT TEMP</span><strong>22.1 <small>°C</small></strong></div>
               <div><span>CABIN PRESSURE</span><strong>101.2 <small>kPa</small></strong></div>
@@ -405,7 +405,7 @@ export function EarthOverview({ state }) {
   return (
     <div className="ops-grid">
       <section className="panel">
-        <PanelHead icon={Activity} end="GROUND">
+        <PanelHead icon={Activity}>
           Latest crew observation
         </PanelHead>
         <div className="plate-body">

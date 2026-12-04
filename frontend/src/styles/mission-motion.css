@@ -47,7 +47,7 @@
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(to bottom, transparent 90%, #e6b9f50f 98%, #e6b9f573);
+  background: linear-gradient(to bottom, transparent 90%, #d9dfe20f 98%, #d9dfe273);
   animation: sensor-sweep .85s ease-out;
 }
 .bioscan [data-anomaly="Advisory"] { --sensor-alert: var(--warning); }
