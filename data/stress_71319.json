@@ -1,0 +1,1940 @@
+{
+  "seed": 71319,
+  "repetitions": 20,
+  "passed": {
+    "quiet": 20,
+    "single_spike": 20,
+    "sensor_bias": 20,
+    "paired_pressure_fault": 20,
+    "missing": 20,
+    "acute": 20,
+    "ramp": 20,
+    "moderate_pair": 16,
+    "acute_partial": 20,
+    "unknown_crew": 20,
+    "gap": 20,
+    "irrelevant_context": 20
+  },
+  "records": [
+    {
+      "case": "quiet",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": 20.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": 10.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": 20.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-01",
+      "onset": "2027-10-20 17:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": 85.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-02",
+      "onset": "2027-09-28 07:00:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": 55.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-03",
+      "onset": "2027-11-25 04:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": 120.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-04",
+      "onset": "2027-10-21 10:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": 55.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-05",
+      "onset": "2027-10-14 03:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": 20.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": false,
+      "delay_min": 470.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-01",
+      "onset": "2027-11-26 09:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": 5.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": false,
+      "delay_min": 270.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-02",
+      "onset": "2027-10-15 12:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": 10.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-03",
+      "onset": "2027-10-05 22:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": 80.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-04",
+      "onset": "2027-09-29 00:55:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": 20.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": 10.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": 20.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-05",
+      "onset": "2027-09-22 18:15:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": 50.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-01",
+      "onset": "2027-09-22 16:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": false,
+      "delay_min": 445.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-02",
+      "onset": "2027-10-03 14:10:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": 25.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": 50.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-03",
+      "onset": "2027-10-12 08:50:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": 25.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": 125.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": 25.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-04",
+      "onset": "2027-10-26 19:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": 105.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-05",
+      "onset": "2027-10-19 19:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": 115.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-01",
+      "onset": "2027-10-04 19:30:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": 115.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-02",
+      "onset": "2027-11-23 12:40:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": 10.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": false,
+      "delay_min": 380.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": 40.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-03",
+      "onset": "2027-11-28 11:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": 105.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": 25.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-04",
+      "onset": "2027-11-13 00:05:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "quiet",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "single_spike",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "sensor_bias",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "paired_pressure_fault",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "missing",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "acute",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": 30.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "ramp",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": 0,
+      "deadline_min": 240
+    },
+    {
+      "case": "moderate_pair",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": 100.0,
+      "deadline_min": 240
+    },
+    {
+      "case": "acute_partial",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": 35.0,
+      "deadline_min": 60
+    },
+    {
+      "case": "unknown_crew",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "gap",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    },
+    {
+      "case": "irrelevant_context",
+      "crew": "AST-05",
+      "onset": "2027-11-22 05:35:00+00:00",
+      "passed": true,
+      "delay_min": null,
+      "deadline_min": null
+    }
+  ]
+}
