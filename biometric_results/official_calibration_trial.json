@@ -1,0 +1,472 @@
+{
+  "simulation": {
+    "rows": 10080,
+    "mae": {
+      "heart_rate_bpm": 7.195758344138375,
+      "hrv_rmssd_ms": 7.293737107416548,
+      "bp_systolic_mmhg": 3.8062935984571378,
+      "bp_diastolic_mmhg": 2.174804107718155,
+      "spo2_pct": 0.384470641014725,
+      "core_temp_c": 0.1824740052255605
+    },
+    "coverage": {
+      "heart_rate_bpm": 0.6942460317460317,
+      "hrv_rmssd_ms": 0.4588235294117647,
+      "bp_systolic_mmhg": 0.7161706349206349,
+      "bp_diastolic_mmhg": 0.6376984126984127,
+      "spo2_pct": 0.46875,
+      "core_temp_c": 0.42083333333333334
+    },
+    "critical_fraction": 0.0992063492063492,
+    "alert_fraction": 0.16121031746031747,
+    "shifted_fraction": 0.9618055555555556,
+    "paired_injections": [
+      {
+        "crew": "AST-01",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": null
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": true,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 35.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 50.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": true,
+        "minutes": null
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": true,
+        "minutes": null
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 50.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": true,
+        "minutes": null
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 40.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": null
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": true,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 40.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 50.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 25.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": true,
+        "minutes": null
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 35.0
+      }
+    ]
+  },
+  "candidate": {
+    "rows": 10080,
+    "mae": {
+      "heart_rate_bpm": 5.081142347555483,
+      "hrv_rmssd_ms": 4.68704352732386,
+      "bp_systolic_mmhg": 2.7999336305569056,
+      "bp_diastolic_mmhg": 1.7754728440498913,
+      "spo2_pct": 0.3785898258738455,
+      "core_temp_c": 0.12568566637293793
+    },
+    "coverage": {
+      "heart_rate_bpm": 0.8766865079365079,
+      "hrv_rmssd_ms": 0.8581196581196581,
+      "bp_systolic_mmhg": 0.8786706349206349,
+      "bp_diastolic_mmhg": 0.8743055555555556,
+      "spo2_pct": 0.8061507936507937,
+      "core_temp_c": 0.812202380952381
+    },
+    "critical_fraction": 0.04484126984126984,
+    "alert_fraction": 0.1199404761904762,
+    "shifted_fraction": 0.09236111111111112,
+    "paired_injections": [
+      {
+        "crew": "AST-01",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": null
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-01",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 30.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-02",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": true,
+        "minutes": null
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": null
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-03",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 20.0
+      },
+      {
+        "crew": "AST-04",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-24 18:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-26 13:05:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-28 16:00:00+00:00",
+        "fresh_probe": false,
+        "control_critical": false,
+        "minutes": null
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-25 12:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-27 04:05:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      },
+      {
+        "crew": "AST-05",
+        "start": "2026-11-30 00:00:00+00:00",
+        "fresh_probe": true,
+        "control_critical": false,
+        "minutes": 15.0
+      }
+    ]
+  },
+  "calibration_end": "2026-11-19 23:55:00+00:00",
+  "test_start": "2026-11-24 00:00:00+00:00"
+}

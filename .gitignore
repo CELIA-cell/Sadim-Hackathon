@@ -1,0 +1,21 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Default local scoring exports
+/scored.csv
+/temporal_predictions.csv
+
+# Temporary model writes
+/biometric_results/*.tmp
