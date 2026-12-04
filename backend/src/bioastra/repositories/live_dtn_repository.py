@@ -1,6 +1,5 @@
 
 from bioastra.database.connection import get_connection
-from datetime import datetime, timezone
 
 def create_live_message(message):
     with get_connection() as connection:
@@ -141,90 +140,154 @@ def update_message_status(message_id, status, error=None):
         """, (message_id,)).fetchone()
 
         return dict(row)
-def _now():
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-
-
-def mark_arrived(message_id):
-    """IN_TRANSIT -> AWAITING_ACK (message received on the other side)."""
+def record_message_receipt(message):
+    """Record a received message and associate its ACK with this attempt."""
 
     with get_connection() as connection:
         cursor = connection.execute("""
-            UPDATE dtn_live_messages
-            SET status = 'AWAITING_ACK', delivered_at_utc = ?
-            WHERE message_id = ? AND status = 'IN_TRANSIT'
-        """, (_now(), message_id))
-
-        if cursor.rowcount == 0:
-            return None
-
-        row = connection.execute(
-            "SELECT * FROM dtn_live_messages WHERE message_id = ?",
-            (message_id,)
-        ).fetchone()
-
-        connection.execute("""
-            INSERT OR IGNORE INTO dtn_received_messages
-                (message_id, sender, recipient, received_at_utc)
+            INSERT OR IGNORE INTO dtn_received_messages (
+                message_id,
+                sender,
+                recipient,
+                received_at_utc
+            )
             VALUES (?, ?, ?, ?)
-        """, (message_id, row["sender"], row["recipient"], _now()))
+        """, (
+            message["message_id"],
+            message["sender"],
+            message["recipient"],
+            message["delivered_at_utc"]
+        ))
 
-        return dict(row)
+        # Check whether this is the first receipt of this message.
+        is_new_receipt = cursor.rowcount > 0
+
+        connection.execute("""
+            UPDATE dtn_live_messages
+            SET
+                status = 'AWAITING_ACK',
+                delivered_at_utc = ?,
+                ack_status = 'PENDING',
+                ack_attempt_count = attempt_count,
+                acknowledged_at_utc = NULL,
+                last_error = NULL
+            WHERE message_id = ?
+            AND status = 'IN_TRANSIT'
+        """, (
+            message["delivered_at_utc"],
+            message["message_id"]
+        ))
+
+        return is_new_receipt
 
 
-def acknowledge_message(message_id, acknowledged_by):
-    """AWAITING_ACK -> DELIVERED."""
+
+def record_acknowledgement(
+    message_id,
+    acknowledged_by,
+    acknowledged_at_utc,
+    attempt_count
+):
+    """Accept an ACK only if it belongs to the current transmission attempt."""
 
     with get_connection() as connection:
         cursor = connection.execute("""
             UPDATE dtn_live_messages
-            SET status = 'DELIVERED', acknowledged_at_utc = ?
-            WHERE message_id = ? AND status = 'AWAITING_ACK'
-        """, (_now(), message_id))
+            SET
+                status = 'DELIVERED',
+                acknowledged_at_utc = ?,
+                ack_status = 'RECEIVED',
+                last_error = NULL
+            WHERE message_id = ?
+            AND status = 'AWAITING_ACK'
+            AND ack_status = 'PENDING'
+            AND attempt_count = ?
+            AND ack_attempt_count = ?
+        """, (
+            acknowledged_at_utc,
+            message_id,
+            attempt_count,
+            attempt_count
+        ))
 
+        # No row was updated: the ACK is invalid or outdated.
         if cursor.rowcount == 0:
-            return None
+            return False
 
         connection.execute("""
-            INSERT OR IGNORE INTO dtn_acknowledgements
-                (message_id, acknowledged_by, acknowledged_at_utc)
+            INSERT INTO dtn_acknowledgements (
+                message_id,
+                acknowledged_by,
+                acknowledged_at_utc
+            )
             VALUES (?, ?, ?)
-        """, (message_id, acknowledged_by, _now()))
+        """, (
+            message_id,
+            acknowledged_by,
+            acknowledged_at_utc
+        ))
 
-        row = connection.execute(
-            "SELECT * FROM dtn_live_messages WHERE message_id = ?",
-            (message_id,)
-        ).fetchone()
-
-        return dict(row)
+        return True
 
 
-def requeue_or_fail(message_id, error):
-    """Retry (PENDING) while attempts remain, otherwise FAILED."""
+
+def retry_or_fail_message(message_id, error):
+    """
+    Return a failed transmission to PENDING if attempts remain.
+    Otherwise, mark it as permanently FAILED.
+    """
 
     with get_connection() as connection:
         row = connection.execute("""
             SELECT attempt_count, max_attempts
             FROM dtn_live_messages
-            WHERE message_id = ? AND status IN ('IN_TRANSIT', 'AWAITING_ACK')
+            WHERE message_id = ?
         """, (message_id,)).fetchone()
 
         if row is None:
             return None
 
-        new_status = (
-            "FAILED" if row["attempt_count"] >= row["max_attempts"] else "PENDING"
-        )
+        if row["attempt_count"] >= row["max_attempts"]:
+            new_status = "FAILED"
+        else:
+            new_status = "PENDING"
 
         connection.execute("""
             UPDATE dtn_live_messages
-            SET status = ?, last_error = ?
+            SET
+                status = ?,
+                last_error = ?
             WHERE message_id = ?
         """, (new_status, error, message_id))
 
-        updated = connection.execute(
-            "SELECT * FROM dtn_live_messages WHERE message_id = ?",
-            (message_id,)
-        ).fetchone()
+        updated_row = connection.execute("""
+            SELECT *
+            FROM dtn_live_messages
+            WHERE message_id = ?
+        """, (message_id,)).fetchone()
 
-        return dict(updated)
+        return dict(updated_row)
+
+
+def mark_ack_lost(message_id):
+    """Simulate the loss of an acknowledgement."""
+
+    with get_connection() as connection:
+        cursor = connection.execute("""
+            UPDATE dtn_live_messages
+            SET ack_status = 'LOST'
+            WHERE message_id = ?
+            AND status = 'AWAITING_ACK'
+            AND ack_status = 'PENDING'
+        """, (message_id,))
+
+        if cursor.rowcount == 0:
+            return None
+
+        row = connection.execute("""
+            SELECT *
+            FROM dtn_live_messages
+            WHERE message_id = ?
+        """, (message_id,)).fetchone()
+
+        return dict(row)
