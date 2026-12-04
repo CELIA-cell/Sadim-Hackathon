@@ -173,6 +173,9 @@ CREATE TABLE IF NOT EXISTS dtn_live_messages (
     last_attempt_at_utc TEXT,
     delivered_at_utc TEXT,
     acknowledged_at_utc TEXT,
+    ack_status TEXT NOT NULL DEFAULT 'PENDING'
+    CHECK (ack_status IN ('PENDING', 'LOST', 'RECEIVED')),
+    ack_attempt_count INTEGER,
 
     attempt_count INTEGER NOT NULL DEFAULT 0
         CHECK (attempt_count >= 0),

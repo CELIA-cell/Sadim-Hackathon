@@ -11,6 +11,7 @@ from bioastra.api.health import router as health_router
 from bioastra.api.dtn import router as dtn_router
 from bioastra.api.countermeasures import router as countermeasures_router
 from bioastra.api.inventory import router as inventory_router
+from bioastra.api import live_dtn
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -66,6 +67,7 @@ app.include_router(
     prefix="/api"
 )
 
+app.include_router(live_dtn.router)
 
 @app.get("/")
 def root():

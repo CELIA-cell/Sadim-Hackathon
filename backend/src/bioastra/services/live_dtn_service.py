@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from bioastra.repositories import live_dtn_repository
 from bioastra.repositories import mission_config_repository
+from bioastra.dtn import engine
 
 
 VALID_PRIORITIES = {"CRITICAL", "HIGH", "NORMAL", "LOW"}
@@ -56,14 +57,10 @@ def create_message(
 
 
 def get_message(message_id):
-    """Retrieve one live message by its ID."""
-
     return live_dtn_repository.get_live_message(message_id)
 
 
 def get_messages(limit=100, status=None):
-    """Retrieve live messages, optionally filtered by status."""
-
     if not isinstance(limit, int) or not 1 <= limit <= 1000:
         raise ValueError("limit must be between 1 and 1000.")
 
@@ -85,12 +82,7 @@ def get_messages(limit=100, status=None):
 
 
 def prepare_next_transmission(link_profile_id):
-    """
-    Prepare the highest-priority pending message for transmission.
-
-    A zero-bandwidth link represents a blackout.
-    In that case, the message remains PENDING.
-    """
+    """Claim the next message if the communication link is available."""
 
     profile = mission_config_repository.get_dtn_link_profile_by_id(
         link_profile_id
@@ -125,3 +117,41 @@ def prepare_next_transmission(link_profile_id):
         "link_profile": profile,
         "message": message
     }
+
+
+def process_due_messages(now=None):
+    """Process deliveries and ACKs whose simulated time has arrived."""
+
+    return engine.process_due_messages(now)
+
+
+def report_transmission_failure(message_id, reason):
+    """Report a failed transmission and apply the retry policy."""
+
+    return engine.report_transmission_failure(message_id, reason)
+
+
+def simulate_ack_loss(message_id):
+    """Simulate losing an ACK for a message awaiting acknowledgement."""
+
+    message = live_dtn_repository.get_live_message(message_id)
+
+    if message is None:
+        raise ValueError("Message not found.")
+
+    if message["status"] != "AWAITING_ACK":
+        raise ValueError(
+            "ACK loss can only be simulated for messages AWAITING_ACK."
+        )
+
+    if message["ack_status"] != "PENDING":
+        raise ValueError(
+            "Only messages with a PENDING ACK can experience ACK loss."
+        )
+
+    updated_message = live_dtn_repository.mark_ack_lost(message_id)
+
+    if updated_message is None:
+        raise ValueError("Could not mark acknowledgement as lost.")
+
+    return updated_message
