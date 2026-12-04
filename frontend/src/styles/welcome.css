@@ -1,0 +1,96 @@
+
+.welcome-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+}
+
+.welcome-content {
+  text-align: center;
+  max-width: 700px;
+}
+
+.brand-icon {
+  font-size: 55px;
+  color: var(--pink-light);
+  margin-bottom: 25px;
+  text-shadow: 0 0 30px var(--purple-light);
+}
+
+.eyebrow {
+  color: var(--purple-light);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.welcome-content h1 {
+  font-size: clamp(48px, 9vw, 90px);
+  font-weight: 800;
+  letter-spacing: 8px;
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--pink-light);
+  font-size: 20px;
+  margin-top: 15px;
+}
+
+.welcome-line {
+  height: 1px;
+  width: 150px;
+  background: var(--purple-light);
+  margin: 35px auto;
+  box-shadow: 0 0 15px var(--purple-light);
+}
+
+.description {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.system-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 12px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--status-nominal);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--status-nominal);
+}
+
+.welcome-page footer {
+  position: absolute;
+  bottom: 25px;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .welcome-content h1 {
+    letter-spacing: 4px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+}
