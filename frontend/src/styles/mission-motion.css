@@ -19,7 +19,6 @@
 .nav .alert-bell-pending {
   color: var(--warning);
   stroke-width: 2.3;
-  filter: drop-shadow(0 0 3px currentColor);
 }
 .nav .alert-bell-pending.critical { color: var(--critical); }
 @media (prefers-reduced-motion: no-preference) {
@@ -66,8 +65,8 @@
   .sensor-point[data-anomaly] { animation: sensor-anomaly 1.2s ease-in-out infinite; }
 }
 @keyframes sensor-anomaly {
-  0%, 35%, 100% { opacity: 1; box-shadow: 0 0 6px var(--sensor-alert); }
-  60%, 75% { opacity: .48; box-shadow: none; }
+  0%, 35%, 100% { opacity: 1; }
+  60%, 75% { opacity: .48; }
 }
 @keyframes sensor-sweep {
   0% { transform: translateY(-100%); opacity: 0; }
@@ -90,7 +89,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent 88%, var(--accent));
+  background: linear-gradient(90deg, transparent 88%, var(--transmission));
   animation: packet-out 1.15s ease-in-out both;
 }
 .relay-transfer.returning { top: auto; bottom: -4px; }
@@ -112,7 +111,7 @@
   left: 50%;
   width: 26px;
   height: 26px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--transmission);
   border-radius: 50%;
   pointer-events: none;
   animation: receiver-pulse .9s ease-out 2 both;

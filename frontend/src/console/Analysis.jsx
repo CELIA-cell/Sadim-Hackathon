@@ -3,60 +3,56 @@ import { Link } from "react-router-dom";
 import {
   Activity,
   ArrowRight,
-  ChartNoAxesCombined,
+  BedDouble,
   ClipboardList,
   History,
+  HeartPulse,
   SlidersHorizontal,
+  CircleCheck,
   TriangleAlert,
 } from "lucide-react";
-import { Badge, Callout, EventTable, PanelHead, Roster } from "./Instruments";
+import { Badge, Callout, EventTable, PanelHead, CrewPicker } from "./Instruments";
 import { biomarkers, linkProfiles, markerHistory, stamp } from "./mission";
 
-function Baselines({ member: c }) {
-  const rows = [
-    ["Resting heart rate", c.hr, c.base, "bpm"],
-    ["Heart rate variability", c.hrv, c.baseHrv, "ms"],
-    ["Sleep duration", c.sleep, c.baseSleep, "h"],
-  ];
+function Baselines({ member, showHistory, children }) {
+  const readings = biomarkers.map(marker => {
+    const baseline = member[marker.base];
+    const value = member[marker.field];
+    return { ...marker, baseline, value, change: (value / baseline - 1) * 100,
+      history: showHistory ? markerHistory(member, marker) : null };
+  });
+  const limit = Math.max(50, ...readings.map(r => Math.abs(r.change)));
   return (
     <section className="panel">
-      <PanelHead icon={SlidersHorizontal} end="14 SOLS">
-        Personal baseline
+      <PanelHead icon={SlidersHorizontal} end="14 sols">
+        Change from baseline
       </PanelHead>
-      <div className="plate-body">
-        <table>
-          <thead>
-            <tr>
-              <th>Biomarker</th>
-              <th>Now</th>
-              <th>Baseline</th>
-              <th>Delta</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([label, v, base, unit]) => (
-              <tr key={label}>
-                <th>{label}</th>
-                <td>
-                  {v} {unit}
-                </td>
-                <td>
-                  {base} {unit}
-                </td>
-                <td className={c.status === "Nominal" ? "cyan" : "amber"}>
-                  {v >= base ? "+" : ""}
-                  {Number((v - base).toFixed(1))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="note">
-          Reference values use this crew member’s nominal windows. Flagged
-          intervals are excluded.
-        </p>
+      <div className="plate-body baseline-chart">
+        {readings.map(({ field, name, baseline, value, unit, change, history }) => (
+          <div className="baseline-reading" key={field}>
+            <div><strong>{name}</strong><small>Reference {baseline} {unit}</small></div>
+            {history ? <BaselineHistory values={history} baseline={baseline} unit={unit} /> : <div className="deviation-track" aria-hidden="true">
+              <i style={{ left: Math.min(50, 50 + change / limit * 50) + "%", width: Math.abs(change) / limit * 50 + "%" }} />
+            </div>}
+            <div><b>{value} {unit}</b><small>{change > 0 ? "+" : ""}{Number(change.toFixed(1))}%</small></div>
+          </div>
+        ))}
+        {children}
       </div>
     </section>
+  );
+}
+
+function BaselineHistory({ values, baseline, unit }) {
+  const range = Math.max(...values.map(value => Math.abs(value - baseline)), 0.01);
+  const y = value => 17 - (value - baseline) / range * 14;
+  const points = values.map((value, index) => [index * 160 / (values.length - 1), y(value)].join(",")).join(" ");
+  return (
+    <svg className="diagnostic-history" viewBox="0 0 160 34" preserveAspectRatio="none"
+      role="img" aria-label={`Trend over 14 sols, from ${values[0]} to ${values.at(-1)} ${unit}`}>
+      <line x2="160" y1="17" y2="17" />
+      <polyline points={points} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
+    </svg>
   );
 }
 
@@ -115,7 +111,7 @@ function ForecastPlot({ member, horizon }) {
         ))}
         <polygon
           points={"38,148 " + points + " 578,148"}
-          fill="var(--accent)" fillOpacity=".08"
+          fill="var(--reading)" fillOpacity=".08"
         />
         <polyline
           key={member.id + "/" + horizon + "/" + points}
@@ -123,142 +119,102 @@ function ForecastPlot({ member, horizon }) {
           pathLength="1"
           points={points}
           fill="none"
-          stroke="var(--accent)"
+          stroke="var(--reading)"
           strokeWidth="2"
         />
         {coords.map(([x, y], i) => (
           <g key={x}>
-            <circle cx={x} cy={y} r="3.5" fill="var(--accent)" />
+            <circle cx={x} cy={y} r="3.5" fill="var(--reading)" />
             <text x={x} y="172" textAnchor="middle">
-              {i ? "+" + i * 12 + "h" : "NOW"}
+              {i ? "+" + i * 12 + "h" : "Now"}
             </text>
           </g>
         ))}
       </svg>
-      <p className="forecast-caption">Training projection from resting pulse, variability and sleep. Recent drift carries forward with decreasing weight.</p>
+      <p className="forecast-caption">Training projection from pulse, variability and sleep.</p>
     </div>
   );
 }
 
 export function Assessment({ state, dispatch, member, page }) {
   const [horizon, setHorizon] = useState(48);
-  const alerts = state.alerts.filter((a) => a.crew === member.id);
-  return (
-    <div className="analysis-grid">
-      <Roster state={state} dispatch={dispatch} />
-      <div className="plate-stack">
-        <div className="tabs">
-          <Link
-            aria-current={page === "risk-assessment" ? "page" : undefined}
-            to="/commander/risk-assessment"
-          >
-            Risk assessment
-          </Link>
-          <Link
-            aria-current={page === "health-forecast" ? "page" : undefined}
-            to="/commander/health-forecast"
-          >
-            Forecast
-          </Link>
-          <Link
-            aria-current={page === "anomaly-detection" ? "page" : undefined}
-            to="/commander/anomaly-detection"
-          >
-            Drift analysis
-          </Link>
-        </div>
-        <section className="panel">
-          <PanelHead icon={ChartNoAxesCombined}>
-            {page === "health-forecast"
-              ? "Risk forecast"
-              : page === "anomaly-detection"
-                ? "Biomarker drift"
-                : "Triage assessment"}
-          </PanelHead>
-          <div className="plate-body">
-            <div className="section-intro">
-              <h3>{member.name}</h3>
-              <Badge value={member.status} />
-            </div>
-            <p className="explanation">
-              {member.status === "Nominal"
-                ? "Resting pulse, variability, and sleep track the personal reference window."
-                : "Resting pulse is above the personal baseline while variability and sleep duration are below it. The combined change triggered this alert."}
-            </p>
-            {page === "health-forecast" ? (
-              <>
-                <div className="chart-heading">
-                  <span>SIMULATED RISK INDEX / 100</span>
-                  <div className="segments">
-                    {[24, 48].map((h) => (
-                      <button
-                        aria-pressed={h === horizon}
-                        key={h}
-                        onClick={() => setHorizon(h)}
-                      >
-                        {h}H
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <ForecastPlot member={member} horizon={horizon} />
-              </>
-            ) : (
-              <div className="metric-strip">
-                <div>
-                  <span>EXERCISE</span>
-                  <strong>
-                    {member.exercise} <small>min</small>
-                  </strong>
-                </div>
-                <div>
-                  <span>DAILY DOSE</span>
-                  <strong>
-                    {member.dose} <small>mSv</small>
-                  </strong>
-                </div>
-                <div>
-                  <span>SLEEP</span>
-                  <strong>
-                    {member.sleep} <small>h</small>
-                  </strong>
-                </div>
-              </div>
-            )}
-            {page === "risk-assessment" && alerts.some((a) => !a.reviewed) && (
-              <button
-                className="command"
-                onClick={() =>
-                  dispatch({
-                    type: "review",
-                    id: alerts.find((a) => !a.reviewed).id,
-                  })
-                }
-              >
-                Mark assessment reviewed
-              </button>
-            )}
-            {page !== "health-forecast" && <div className="actions context-link">
-              <Link className="text-link" to="/commander/health-forecast">View 48 h outlook <ArrowRight size={14} /></Link>
-              {member.status !== "Nominal" && <Link className="text-link" to="/commander/countermeasures">Review onboard protocols <ArrowRight size={14} /></Link>}
-            </div>}
-          </div>
-        </section>
-        <Baselines member={member} />
-        {page === "anomaly-detection" && (
-          <section className="panel">
-            <PanelHead icon={Activity}>Cabin environment</PanelHead>
-            <div className="plate-body metric-strip">
-              <div><span>AMBIENT TEMP</span><strong>22.1 <small>°C</small></strong></div>
-              <div><span>CABIN PRESSURE</span><strong>101.2 <small>kPa</small></strong></div>
-              <div><span>HUMIDITY</span><strong>43 <small>%</small></strong></div>
-            </div>
-          </section>
+  const pendingAlert = state.alerts.find(a => a.crew === member.id && !a.reviewed);
+  const forecast = page === "health-forecast";
+  const baseline = (
+    <Baselines member={member} showHistory={page === "anomaly-detection"}>
+      <p className="diagnostic-note">
+        {member.status === "Nominal"
+          ? "Pulse, heart rate variability and sleep are near personal baseline."
+          : "Resting pulse is higher, while heart rate variability and sleep are below personal baseline."}
+      </p>
+      {!forecast && <div className="actions diagnostic-actions">
+        {page === "risk-assessment" && pendingAlert && (
+          <button className="command" onClick={() => dispatch({ type: "review", id: pendingAlert.id })}>
+            Mark assessment reviewed
+          </button>
         )}
+        <Link className="text-link" to="/commander/health-forecast" onClick={() => setHorizon(48)}>
+          View 48-hour forecast <ArrowRight size={14} />
+        </Link>
+        {member.status !== "Nominal" && <Link className="text-link" to="/commander/countermeasures">
+          Review onboard protocols <ArrowRight size={14} />
+        </Link>}
+      </div>}
+    </Baselines>
+  );
+  return (
+    <section className="diagnostics">
+      <header className="diagnostic-header">
+        <h1>Diagnostics</h1>
+        <CrewPicker member={member} crew={state.crew} dispatch={dispatch} />
+      </header>
+      <nav className="tabs diagnostic-tabs" aria-label="Diagnostic views">
+        {[
+          ["risk-assessment", "Risk assessment"],
+          ["health-forecast", "Forecast"],
+          ["anomaly-detection", "Baseline & cabin"],
+        ].map(([route, label]) => (
+          <Link key={route} to={"/commander/" + route} aria-current={page === route ? "page" : undefined}>{label}</Link>
+        ))}
+      </nav>
+      <div className="diagnostic-panels">
+        {forecast ? <>
+          <section className="panel">
+            <PanelHead icon={Activity} end={
+              <span className="segments" role="group" aria-label="Forecast horizon">
+                {[24, 48].map(h => <button key={h} aria-pressed={h === horizon} onClick={() => setHorizon(h)}>{h} h</button>)}
+              </span>
+            }>Simulated risk index</PanelHead>
+            <ForecastPlot member={member} horizon={horizon} />
+          </section>
+          {baseline}
+        </> : <>
+          {baseline}
+          <div className="plate-stack">
+            <section className="panel">
+              <PanelHead icon={Activity}>Daily readings</PanelHead>
+              <dl className="diagnostic-readings">
+                <div><dt>Exercise</dt><dd>{member.exercise} <small>min</small></dd></div>
+                <div><dt>Radiation dose</dt><dd>{member.dose} <small>mSv</small></dd></div>
+                <div><dt>Sleep</dt><dd>{member.sleep} <small>h</small></dd></div>
+              </dl>
+            </section>
+            {page === "anomaly-detection" && <section className="panel">
+              <PanelHead icon={SlidersHorizontal}>Cabin environment</PanelHead>
+              <dl className="diagnostic-readings">
+                <div><dt>Air temperature</dt><dd>22.1 <small>°C</small></dd></div>
+                <div><dt>Cabin pressure</dt><dd>101.2 <small>kPa</small></dd></div>
+                <div><dt>Humidity</dt><dd>43 <small>%</small></dd></div>
+              </dl>
+            </section>}
+          </div>
+        </>}
       </div>
-    </div>
+    </section>
   );
 }
+
+const alertMarkerIcons = { hr: HeartPulse, hrv: Activity, sleep: BedDouble };
 
 export function AlertDesk({ state, dispatch, earth }) {
   const [filter, setFilter] = useState("All");
@@ -288,10 +244,15 @@ export function AlertDesk({ state, dispatch, earth }) {
         .includes(search.toLowerCase()),
   );
   return (
-    <section className="panel">
-      <PanelHead icon={TriangleAlert} end={rows.length + " RECORDS"}>
-        {earth ? "Received medical alerts" : "Triage register"}
-      </PanelHead>
+    <section className="panel triage-desk">
+      <div className="triage-counts" aria-label="Alerts awaiting review">
+        {["Critical", "Advisory"].map(level => (
+          <div key={level} className={rows.some(a => !a.reviewed && a.status === level) ? level.toLowerCase() : ""}>
+            <b>{rows.filter(a => !a.reviewed && a.status === level).length}</b>
+            <span>{level} open</span>
+          </div>
+        ))}
+      </div>
       <div className="plate-body">
         <div className="toolbar">
           <input
@@ -313,17 +274,18 @@ export function AlertDesk({ state, dispatch, earth }) {
           </div>
         </div>
         {visible.map((a) => (
-          <article className="record" key={a.id}>
+          <article className="record alert-record" key={a.id} data-level={a.reviewed ? "Reviewed" : a.status}>
+            {a.reviewed ? <CircleCheck className="alert-symbol" aria-label="Reviewed" /> : <TriangleAlert className="alert-symbol" aria-hidden="true" />}
+            <div>
             <div className="record-meta">
               <Badge value={a.status} />
               <span>
-                {a.time} · AST–0{a.crew}
+                {a.time}
               </span>
             </div>
             <h3>{a.title}</h3>
             <p>
-              {state.crew.find((c) => c.id === a.crew)?.name} ·{" "}
-              {a.reviewed ? "Review complete" : "Awaiting review"}
+              {state.crew.find((c) => c.id === a.crew)?.name}{a.reviewed && " · Reviewed"}
             </p>
             <div className="actions">
               {!a.reviewed && (
@@ -339,16 +301,25 @@ export function AlertDesk({ state, dispatch, earth }) {
                   Acknowledge alert
                 </button>
               )}
-              {!earth && (
+              {!earth && state.crew.some(c => c.id === a.crew) && (
                 <Link
                   className="text-link"
                   to="/commander/risk-assessment"
                   onClick={() => dispatch({ type: "select", id: a.crew })}
                 >
-                  Inspect biomarkers <ArrowRight size={14} />
+                  View health readings <ArrowRight size={14} />
                 </Link>
               )}
             </div>
+            </div>
+            {a.fields?.length > 0 && (
+              <ul className="alert-markers" aria-label="Biomarkers that triggered the alert">
+                {biomarkers.filter(marker => a.fields.includes(marker.field)).map(marker => {
+                  const Icon = alertMarkerIcons[marker.field];
+                  return <li key={marker.field}><Icon size={27} strokeWidth={1.5} aria-hidden="true" />{marker.name}</li>;
+                })}
+              </ul>
+            )}
           </article>
         ))}
         {!visible.length && (
@@ -363,8 +334,8 @@ export function HistoryDesk({ state }) {
   const [filter, setFilter] = useState("All");
   return (
     <section className="panel">
-      <PanelHead icon={History} end={state.events.length + " EVENTS"}>
-        Flight medical log
+      <PanelHead icon={History} end={state.events.length + " events"}>
+        Mission events
       </PanelHead>
       <div className="plate-body">
         <div className="segments">
@@ -392,14 +363,15 @@ export function HistoryDesk({ state }) {
 }
 
 export function EarthOverview({ state }) {
-  const [id, setId] = useState("03");
+  const [chosenId, setId] = useState("03");
+  const id = state.crew.some(c => c.id === chosenId) ? chosenId : state.crew[0]?.id;
   const receipts = state.packets.filter((p) =>
     ["Received", "Acknowledged"].includes(p.state),
   );
   const arrival = p => p.arrived ?? (p.sent == null ? 859 : p.sent + (p.delay ?? 22));
   const sampled = p => p.sampled ?? p.sent ?? arrival(p);
   const latest = receipts
-    .filter((p) => p.crew === id || p.readings?.some(c => c.id === id))
+    .filter((p) => id != null && (p.crew === id || p.readings?.some(c => c.id === id)))
     .sort((a, b) => sampled(b) - sampled(a) || arrival(b) - arrival(a) || b.id - a.id)[0];
   const record = latest?.readings?.find(c => c.id === id);
   return (
@@ -411,7 +383,7 @@ export function EarthOverview({ state }) {
         <div className="plate-body">
           <label className="field">
             Crew member
-            <select value={id} onChange={(e) => setId(e.target.value)}>
+            <select value={id ?? ""} disabled={!state.crew.length} onChange={(e) => setId(e.target.value)}>
               {state.crew.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -430,9 +402,9 @@ export function EarthOverview({ state }) {
                 </p>
               </div>
               {record && <div className="metric-strip">
-                <div><span>RESTING PULSE</span><strong>{record.hr} <small>bpm</small></strong></div>
-                <div><span>HRV</span><strong>{record.hrv} <small>ms</small></strong></div>
-                <div><span>SLEEP</span><strong>{record.sleep} <small>h</small></strong></div>
+                <div><span>Resting heart rate</span><strong>{record.hr} <small>bpm</small></strong></div>
+                <div><span>Heart rate variability</span><strong>{record.hrv} <small>ms</small></strong></div>
+                <div><span>Sleep</span><strong>{record.sleep} <small>h</small></strong></div>
               </div>}
               <Callout>
                 Ground records update when a packet reaches Earth.
@@ -450,12 +422,12 @@ export function EarthOverview({ state }) {
         <div className="plate-body">
           <div className="metric-strip">
             <div>
-              <span>MISSION</span>
+              <span>Mission</span>
               <strong>BSA-001</strong>
             </div>
             <div>
-              <span>CREW</span>
-              <strong>04</strong>
+              <span>Crew</span>
+              <strong>{String(state.crew.length).padStart(2, "0")}</strong>
             </div>
           </div>
           <div className="datum">
@@ -471,7 +443,7 @@ export function EarthOverview({ state }) {
             <b>{receipts.length}</b>
           </div>
           <Link className="text-link" to="/earth/packet-monitoring">
-            Inspect ground receiver <ArrowRight size={14} />
+            View received transmissions <ArrowRight size={14} />
           </Link>
         </div>
       </section>

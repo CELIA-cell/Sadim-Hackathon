@@ -40,7 +40,7 @@ const onboard = [
     label: "Crew monitor",
     pages: ["", "crew-monitoring", "crew-history"],
   },
-  { icon: BellRing, label: "Triage", pages: ["health-alerts"] },
+  { icon: BellRing, label: "Health alerts", pages: ["health-alerts"] },
   {
     icon: ChartNoAxesCombined,
     label: "Diagnostics",
@@ -66,31 +66,27 @@ const titles = {
   "health-alerts": "Health alerts",
   "risk-assessment": "Risk assessment",
   "health-forecast": "Health forecast",
-  "anomaly-detection": "Drift analysis",
+  "anomaly-detection": "Changes from baseline",
   countermeasures: "Medical bay",
   "medical-inventory": "Medical inventory",
-  "dtn-communication": "Deep-space communications",
+  "dtn-communication": "Communications with Earth",
   "mission-simulation": "Mission simulation",
   "mission-overview": "Mission overview",
   "received-alerts": "Received alerts",
-  "packet-monitoring": "Packet monitoring",
+  "packet-monitoring": "Received transmissions",
 };
 const saveKey = "bioastra.flight-console.v1";
 function readMission(fallback) {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
-    if (
-      saved &&
-      Array.isArray(saved.crew) &&
-      saved.crew.length === 4 &&
-      saved.crew.some((c) => c.id === saved.selected)
-    ) {
+    if (Array.isArray(saved?.crew)) {
       const initial = initialMission();
       const packets = (saved.packets ?? initial.packets).map(packet => ({
         ...initial.packets.find(seed => seed.id === packet.id),
         ...packet,
       }));
-      return { ...initial, ...saved, packets };
+      const selected = saved.crew.some(c => c.id === saved.selected) ? saved.selected : saved.crew[0]?.id;
+      return { ...initial, ...saved, packets, selected };
     }
   } catch {
     /* A restricted browser can still run a session in memory. */
@@ -127,16 +123,8 @@ function AlertCounter({ mission, earth, count }) {
 function Brand() {
   return (
     <div className="brand">
-      <svg
-        viewBox="0 0 42 39"
-        width="39"
-        height="37"
-        aria-hidden="true"
-        fill="currentColor"
-      >
-        <path d="M2 32 19 3h8L10 32zm13 0 7-12h8l-7 12zm13 0 6-10 6 10z" />
-      </svg>
-      <span>BIOASTRA</span>
+      <img src="/favicon.svg" width="37" height="37" alt="" />
+      <span>BioAstra</span>
     </div>
   );
 }
@@ -171,6 +159,7 @@ function Station() {
     applyAction();
   }
   const title = earth && !page ? "Ground medical station" : titles[page];
+  const isCrewMonitor = !earth && (!page || page === "crew-monitoring");
   useEffect(() => {
     document.title = (title || "Medical console") + " · BioAstra";
     window.scrollTo(0, 0);
@@ -192,7 +181,7 @@ function Station() {
   let screen;
   if (earth && (!page || page === "mission-overview"))
     screen = <EarthOverview {...props} />;
-  else if (!page || page === "crew-monitoring") screen = <Monitor {...props} />;
+  else if (isCrewMonitor) screen = <Monitor {...props} />;
   else if (page === "crew-history") screen = <HistoryDesk {...props} />;
   else if (["health-alerts", "received-alerts"].includes(page))
     screen = <AlertDesk {...props} />;
@@ -202,8 +191,11 @@ function Station() {
     screen = <Communications key={root} {...props} />;
   else if (page === "mission-simulation") screen = <Simulation {...props} />;
   else screen = <Assessment {...props} />;
+  if (!member && !earth && ["", "crew-monitoring", "risk-assessment", "health-forecast", "anomaly-detection"].includes(page)) {
+    screen = <p className="panel empty">No crew assigned.</p>;
+  }
   return (
-    <div className="console">
+    <div className="console" data-module={active.label}>
       <CosmicBackground />
       <a className="skip" href="#instruments">
         Skip to instruments
@@ -215,10 +207,6 @@ function Station() {
           </div>
           <div className="mast-right">
             <div className="met">
-              <b>
-                SOL{" "}
-                {String(42 + Math.floor(state.minute / 1440)).padStart(3, "0")}
-              </b>
               <Clock />
             </div>
             <label className="station-switch">
@@ -251,10 +239,10 @@ function Station() {
           ))}
         </div>
       </nav>
-      <main id="instruments" className="workspace">
-        <div className="page-title">
+      <main id="instruments" className="workspace" aria-label={isCrewMonitor ? title : undefined}>
+        {!isCrewMonitor && !(member && active.label === "Diagnostics") && <div className="page-title">
           <h1>{title}</h1>
-        </div>
+        </div>}
         {screen}
       </main>
       <footer className="station-footer">
@@ -262,6 +250,7 @@ function Station() {
           <CircuitBoard size={15} />
           Local simulation
         </div>
+        {isCrewMonitor && <Link to="/commander/crew-history">Mission history</Link>}
       </footer>
     </div>
   );

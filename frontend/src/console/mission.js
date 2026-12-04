@@ -111,11 +111,12 @@ export const biomarkers = [
 // The last three samples show the onset of drift for a flagged subject.
 export function markerHistory(member, marker) {
   const baseline = member[marker.base];
-  const original = roster.find(c => c.id === member.id);
+  const original = roster.find(c => c.id === member.id) ?? member;
   const shape = [-0.6, 0.4, -1, 0.7, 0.5, -0.4, 0.8, -0.8, 1, -0.7, 0.6, -0.5];
   const digits = marker.field === "sleep" ? 1 : 0;
+  const numericId = Number(member.id);
+  const phase = (Number.isSafeInteger(numericId) ? Math.abs(numericId) % shape.length : 0) + biomarkers.indexOf(marker) * 3;
   const samples = shape.map((_, i) => {
-    const phase = Number(member.id) + biomarkers.indexOf(marker) * 3;
     const fluctuation = shape[(i + phase) % shape.length];
     return Number((baseline + fluctuation * marker.amplitude).toFixed(digits));
   });
@@ -249,7 +250,13 @@ function log(s, title, detail, type = "System") {
 export function reduceMission(s, a) {
   switch (a.type) {
     case "select":
-      return { ...s, selected: a.id };
+      return s.crew.some(c => c.id === a.id) ? { ...s, selected: a.id } : s;
+    case "cycleCrew": {
+      if (s.crew.length < 2) return s;
+      const current = s.crew.findIndex(c => c.id === s.selected);
+      const next = (current + a.step + s.crew.length) % s.crew.length;
+      return { ...s, selected: s.crew[next].id };
+    }
     case "profile":
       return linkProfiles[a.profile] ? { ...s, profile: a.profile } : s;
     case "link":
@@ -274,7 +281,7 @@ export function reduceMission(s, a) {
             x.id === a.id ? { ...x, reviewed: true } : x,
           ),
         },
-        "Triage review recorded",
+        "Health alert reviewed",
         "Onboard medical log",
       );
     case "earthReview":

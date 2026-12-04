@@ -3,8 +3,14 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Boxes,
-  ClipboardList,
-  FlaskConical,
+  CalendarClock,
+  Check,
+  CirclePause,
+  HeartPulse,
+  Package,
+  RadioTower,
+  ScanLine,
+  Unplug,
   Minus,
   Plus,
   Radio,
@@ -32,26 +38,23 @@ export function MedicalBay({ state, dispatch, page, member }) {
         (filter === "All" || supplyStatus(item.i) === filter),
     );
   return (
-    <div className="plate-stack">
+    <div className="plate-stack medical-bay">
       <div className="tabs">
         <Link
           to="/commander/countermeasures"
           aria-current={!inventory ? "page" : undefined}
         >
-          Authorized protocols
+          Protocols
         </Link>
         <Link
           to="/commander/medical-inventory"
           aria-current={inventory ? "page" : undefined}
         >
-          Supply inventory
+          Inventory
         </Link>
       </div>
       {inventory ? (
         <section className="panel">
-          <PanelHead icon={Boxes}>
-            Medical stores
-          </PanelHead>
           <div className="plate-body">
             <div className="toolbar">
               <input
@@ -73,13 +76,14 @@ export function MedicalBay({ state, dispatch, page, member }) {
             {listed.map(({ name, bay, i, min }) => (
               <div className="inventory-row" key={name}>
                 <span className="tiny">
-                  MED–00{i + 1}
-                  <br />
                   {bay}
                 </span>
                 <div>
                   <h3>{name}</h3>
-                  <small>Reserve threshold {min}</small>
+                  <small>Reserve {min} {supplies[i].unit}</small>
+                  <div className="stock-gauge" aria-hidden="true" style={{ "--stock": Math.min(100, state.stock[i] / (2 * min) * 100) + "%" }}>
+                    <i />
+                  </div>
                 </div>
                 <Badge value={supplyStatus(i)} />
                 <div className="stepper">
@@ -107,11 +111,8 @@ export function MedicalBay({ state, dispatch, page, member }) {
             {!listed.length && <p className="empty">No matching supplies.</p>}
           </div>
         </section>
-      ) : (
+      ) : !member ? <p className="panel empty">No crew assigned.</p> : (
         <section className="panel">
-          <PanelHead icon={ClipboardList} end="SIMULATED">
-            Onboard countermeasures
-          </PanelHead>
           <div className="plate-body">
             <label className="field">
               Crew assignment
@@ -130,23 +131,25 @@ export function MedicalBay({ state, dispatch, page, member }) {
             </label>
             {member.status !== "Nominal" && (
               <Callout warn>
-                {member.name} has a sleep deficit of {(member.baseSleep - member.sleep).toFixed(1)} h
-                against the personal baseline. The work / rest protocol uses crew scheduling time only.
+                Sleep is {(member.baseSleep - member.sleep).toFixed(1)} h below personal baseline.
               </Callout>
             )}
+            <div className="protocol-shelf">
             {protocols.map((p, i) => {
+              const Symbol = p.resource === null ? CalendarClock : ScanLine;
               const status = state.actions[member.id + "/" + i];
               const blocked =
                 !status && p.resource !== null && state.stock[p.resource] === 0;
               return (
-                <div className="record" key={p.name}>
+                <article className="record protocol" key={p.name}>
                   <div className="record-meta">
-                    <Badge value={status || "Ready"} />
+                    <Symbol size={36} strokeWidth={1.4} aria-hidden="true" />
+                    <Badge value={status || (blocked ? "Empty" : "Ready")} />
                   </div>
                   <h3>{p.name}</h3>
                   <p>{p.description}</p>
                   <div className="datum">
-                    <span>Resource check</span>
+                    <span>Allocation</span>
                     <b>
                       {p.resource === null
                         ? "Schedule only"
@@ -164,12 +167,13 @@ export function MedicalBay({ state, dispatch, page, member }) {
                         ? "Completed"
                         : status
                           ? "Complete protocol"
-                          : "Start simulated protocol"}
+                          : "Start protocol"}
                   </button>
                   {blocked && <Link className="text-link" to="/commander/medical-inventory">Inspect stores <ArrowRight size={14} /></Link>}
-                </div>
+                </article>
               );
             })}
+            </div>
           </div>
         </section>
       )}
@@ -187,14 +191,13 @@ export function Communications({ state, dispatch, earth }) {
   const listed = packets.filter((p) => filter === "All" || p.state === filter);
   const detail = listed.find((p) => p.id === selected) || listed[0];
   return (
-    <div className="ops-grid">
+    <div className="ops-grid comms-desk">
       <section className="panel">
         <PanelHead icon={Radio}>
-          {earth ? "Ground receiver" : "Store-and-forward queue"}
+          {earth ? "Transmissions received" : "Transmission queue"}
         </PanelHead>
         <div className="plate-body">
           <div className="toolbar">
-            <span className="tiny">{packets.length} PACKETS</span>
             <select
               aria-label="Filter packets"
               value={filter}
@@ -224,16 +227,12 @@ export function Communications({ state, dispatch, earth }) {
           {!listed.length && <p className="empty">No packets in this state.</p>}
           {detail && (
             <div className="record">
-              <div className="record-meta">
-                <span>PKT–{detail.id}</span>
-              </div>
-              <h3>{detail.title}</h3>
+              <h3>PKT–{detail.id}</h3>
               <p>
                 {detail.crew
                   ? "Source · " +
                     state.crew.find((c) => c.id === detail.crew)?.name
-                  : "Source · Vessel telemetry"}{" "}
-                / {detail.state}
+                  : "Source · Spacecraft instruments"}
               </p>
               {detail.sent != null && (
                 <p>
@@ -248,7 +247,7 @@ export function Communications({ state, dispatch, earth }) {
                 ))}
               </ol>
               {detail.state === "Received" && <p className="note">
-                {detail.ackDue == null ? "Receipt held at Earth until carrier recovery." : "Acknowledgement in flight · arrival " + stamp(detail.ackDue, true)}
+                {detail.ackDue == null ? "Earth will confirm delivery when the connection returns." : "Acknowledgement in flight · arrival " + stamp(detail.ackDue, true)}
               </p>}
             </div>
           )}
@@ -256,31 +255,26 @@ export function Communications({ state, dispatch, earth }) {
       </section>
       <section className="panel">
         <PanelHead icon={Satellite}>
-          Relay control
+          Connection settings
         </PanelHead>
         <div className="plate-body">
+          <RelayDiagram state={state} earth={earth} />
           {!earth && <label className="field">
-            Relay profile
+            Spacecraft location
             <select value={state.profile} onChange={e => dispatch({ type: "profile", profile: e.target.value })}>
               {Object.entries(linkProfiles).map(([id, item]) => <option key={id} value={id}>{item.name} · {item.label} one way</option>)}
             </select>
           </label>}
-          <RelayDiagram state={state} earth={earth} />
           <div className="datum">
-            <span>Earth carrier</span>
-            <Badge value={state.online ? "Connected" : "Blackout"} />
-          </div>
-          <div className="datum">
-            <span>Round-trip light time</span>
+            <span>Signal round-trip time</span>
             <b>{profile.roundTrip}</b>
           </div>
           <div className="datum">
-            <span>Relay clock</span>
+            <span>Simulation time</span>
             <b>{stamp(state.minute, true)}</b>
           </div>
           <p className="note">
-            Each step advances {profile.label} on the simulation clock. Critical packets lead the
-            waiting queue. Packets already in flight finish their transit.
+            Critical packets transmit first. In-flight packets continue during blackout.
           </p>
           <div className="actions">
             {!earth && (
@@ -295,7 +289,7 @@ export function Communications({ state, dispatch, earth }) {
               className="command primary"
               onClick={() => dispatch({ type: "advance" })}
             >
-              Advance relay <ArrowRight size={14} />
+              Advance {profile.label} <ArrowRight size={14} />
             </button>
           </div>
         </div>
@@ -307,18 +301,18 @@ export function Communications({ state, dispatch, earth }) {
 const scenarios = [
   {
     id: "drift",
-    name: "Drift during blackout",
-    text: "Inject a combined pulse, HRV, and sleep deviation. A critical packet enters the local queue while Earth is unreachable.",
+    name: "Health alert during a blackout",
+    steps: [[HeartPulse, "Pulse, HRV & sleep drift"], [Unplug, "Connection lost"], [Package, "Critical packet queued"]],
   },
   {
     id: "blackout",
     name: "Solar conjunction",
-    text: "Interrupt the Earth carrier. Queued telemetry stays aboard until the relay is restored.",
+    steps: [[RadioTower, "Solar conjunction"], [Unplug, "Connection lost"], [Package, "Telemetry held aboard"]],
   },
   {
     id: "shortage",
-    name: "Supply depletion",
-    text: "Deplete diagnostic sensors. New survey protocols must wait for available stock.",
+    name: "Sensor shortage",
+    steps: [[Boxes, "Sensors depleted"], [ScanLine, "Survey unavailable"], [CirclePause, "Wait for resupply"]],
   },
 ];
 
@@ -330,9 +324,6 @@ export function Simulation({ state, dispatch, member }) {
   return (
     <div className="ops-grid">
       <section className="panel">
-        <PanelHead icon={FlaskConical}>
-          Scenario injector
-        </PanelHead>
         <div className="plate-body">
           {scenarios.map((x) => (
             <button
@@ -342,16 +333,19 @@ export function Simulation({ state, dispatch, member }) {
               onClick={() => setId(x.id)}
             >
               <strong>{x.name}</strong>
-              <ArrowRight size={15} />
+              {state.scenarios.includes(x.id) ? <Check size={16} aria-label="Scenario applied" /> : <ArrowRight size={15} />}
             </button>
           ))}
           <div className="record">
-            <p>{s.text}</p>
+            <ol className="scenario-sequence" aria-label="Scenario effects">
+              {s.steps.map(([Icon, label]) => <li key={label}><Icon size={32} strokeWidth={1.5} aria-hidden="true" /><span>{label}</span></li>)}
+            </ol>
             {id === "drift" && (
               <label className="field">
-                Target crew
+                Astronaut
                 <select
-                  value={member.id}
+                  value={member?.id ?? ""}
+                  disabled={!member}
                   onChange={(e) =>
                     dispatch({ type: "select", id: e.target.value })
                   }
@@ -366,43 +360,39 @@ export function Simulation({ state, dispatch, member }) {
             )}
             <button
               className="command primary"
-              disabled={done}
-              onClick={() => dispatch({ type: "scenario", scenario: id, crew: member.id })}
+              disabled={done || (id === "drift" && !member)}
+              onClick={() => dispatch({ type: "scenario", scenario: id, crew: member?.id })}
             >
-              {done ? "Scenario injected" : "Inject scenario"}
+              {done ? "Scenario applied" : "Run scenario"}
             </button>
             {done && id === "drift" && <div className="actions">
-              <Link className="text-link" to="/commander/health-alerts">Review injected alert <ArrowRight size={14} /></Link>
+              <Link className="text-link" to="/commander/health-alerts">Review health alert <ArrowRight size={14} /></Link>
             </div>}
           </div>
         </div>
       </section>
       <section className="panel">
-        <PanelHead icon={Workflow}>Simulation state</PanelHead>
+        <PanelHead icon={Workflow}>Mission state</PanelHead>
         <div className="plate-body">
           <div className="datum">
-            <span>Scenarios injected</span>
+            <span>Scenarios applied</span>
             <b>{state.scenarios.length} / 3</b>
           </div>
           <div className="datum">
-            <span>Carrier status</span>
+            <span>Earth connection</span>
             <Badge value={state.online ? "Connected" : "Blackout"} />
           </div>
           <div className="datum">
-            <span>Critical crew states</span>
+            <span>Crew in critical condition</span>
             <b>{state.crew.filter((c) => c.status === "Critical").length}</b>
           </div>
           <div className="datum">
             <span>Diagnostic sensors</span>
             <b>{state.stock[0]}</b>
           </div>
-          <Callout>
-            Scenario changes are shared across the onboard instruments and saved
-            in this browser.
-          </Callout>
           <div className="actions">
             <Link className="text-link" to="/commander/dtn-communication">
-              Inspect relay <ArrowRight size={14} />
+              View transmissions <ArrowRight size={14} />
             </Link>
             <button className="command" onClick={() => setConfirm(true)}>
               Reset simulation

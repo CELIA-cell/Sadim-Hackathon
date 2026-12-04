@@ -1,22 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
   AudioWaveform,
+  ChevronLeft,
   ChevronRight,
   Crosshair,
+  Earth,
   HeartPulse,
   Pause,
   Play,
   Radio,
-  ScanLine,
-  Users,
   Waves,
   Wind,
   TriangleAlert,
   Satellite,
   Check,
-  List,
+  Search,
   Minus,
   Plus,
 } from "lucide-react";
@@ -28,7 +28,6 @@ import scan from "../assets/bioscan.webp";
 export function Badge({ value }) {
   return (
     <span className={"status " + value.toLowerCase().replaceAll(" ", "-")}>
-      <i />
       {value}
     </span>
   );
@@ -43,38 +42,6 @@ export function PanelHead({ icon: Icon = Activity, children, end }) {
       </h2>
       {end && <span className="panel-end">{end}</span>}
     </header>
-  );
-}
-
-export function Roster({ state, dispatch, strip = false }) {
-  return (
-    <section className={"panel roster" + (strip ? " roster-strip" : "")} aria-label="Crew roster">
-      {!strip && (
-        <PanelHead icon={Users}>Crew roster</PanelHead>
-      )}
-      <div className="roster-list">
-        {state.crew.map((c) => (
-          <button
-            key={c.id}
-            className={
-              "roster-entry " + (state.selected === c.id ? "selected" : "")
-            }
-            aria-pressed={state.selected === c.id}
-            onClick={() => dispatch({ type: "select", id: c.id })}
-          >
-            <span className="crew-code">
-              {strip ? c.id : "AST–0" + c.id}
-            </span>
-            <strong>{c.name}</strong>
-            <span className="crew-role">{c.role}</span>
-            <Badge value={c.status} />
-            {!strip && state.selected === c.id && (
-              <ChevronRight className="crew-chevron" size={15} />
-            )}
-          </button>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -167,11 +134,11 @@ export function VitalPanel({ member, paused, setPaused }) {
             aria-pressed={paused}
           >
             {paused ? <Play size={12} /> : <Pause size={12} />}{" "}
-            {paused ? "RESUME" : "HOLD"}
+            {paused ? "Resume" : "Pause"}
           </button>
         }
       >
-        Vital signals
+        Vital signs
       </PanelHead>
       <div className="signal-stack">
         {channels.map((c, i) => (
@@ -194,14 +161,14 @@ export function VitalPanel({ member, paused, setPaused }) {
       </div>
       <div className="secondary-vitals">
         <div>
-          <span>CORE TEMP</span>
+          <span>Body temperature</span>
           <b>
             {member.temp}
             <small> °C</small>
           </b>
         </div>
         <div>
-          <span>BLOOD PRESSURE</span>
+          <span>Blood pressure</span>
           <b>
             {member.bp}
             <small> mmHg</small>
@@ -212,17 +179,86 @@ export function VitalPanel({ member, paused, setPaused }) {
   );
 }
 
-export function BioScan({ member, alerts }) {
+function CrewSearch({ crew, member, dispatch }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const container = useRef(null);
+  const trigger = useRef(null);
+  const input = useRef(null);
+  const results = crew.filter(c => c.name.toLowerCase().includes(query.trim().toLowerCase()));
+  useEffect(() => {
+    if (!open) return;
+    input.current.focus();
+    function dismiss(event) {
+      if (!container.current.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+  function close() {
+    setOpen(false);
+    trigger.current.focus();
+  }
+  function select(astronaut) {
+    dispatch({ type: "select", id: astronaut.id });
+    close();
+  }
+  return (
+    <div className="crew-search" ref={container}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      onKeyDown={e => { if (open && e.key === "Escape") { e.preventDefault(); close(); } }}>
+      <h2><button type="button" ref={trigger} aria-label={"Search astronauts, current astronaut " + member.name}
+        aria-expanded={open} onClick={() => { setQuery(""); setOpen(!open); }}>
+        {member.name}<Search size={15} aria-hidden="true" />
+      </button></h2>
+      <Badge value={member.status} />
+      {open && (
+        <div className="crew-results">
+          <input ref={input} type="search" aria-label="Search astronauts" placeholder="Search by name…"
+            value={query} onChange={e => setQuery(e.target.value)}
+            onKeyDown={e => {
+              if (results.length && e.key === "Enter") { e.preventDefault(); select(results[0]); }
+              if (results.length && e.key === "ArrowDown") { e.preventDefault(); e.currentTarget.nextElementSibling.querySelector("button").focus(); }
+            }} />
+          <ul>
+            {results.map(c => <li key={c.id}>
+              <button type="button" aria-pressed={c.id === member.id} onClick={() => select(c)}>
+                {c.name}{c.id === member.id && <Check size={14} aria-hidden="true" />}
+              </button>
+            </li>)}
+          </ul>
+          {!results.length && <p role="status">No matching astronauts.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function CrewPicker({ member, crew, dispatch }) {
+  return (
+      <div className="crew-picker" role="group" aria-label="Astronaut selection">
+        <button type="button" aria-label="Previous astronaut" disabled={crew.length < 2}
+          onClick={() => dispatch({ type: "cycleCrew", step: -1 })}>
+          <ChevronLeft aria-hidden="true" size={21} />
+        </button>
+        <CrewSearch crew={crew} member={member} dispatch={dispatch} />
+        <span className="motion-announcement" role="status">{member.name} · {member.status}</span>
+        <button type="button" aria-label="Next astronaut" disabled={crew.length < 2}
+          onClick={() => dispatch({ type: "cycleCrew", step: 1 })}>
+          <ChevronRight aria-hidden="true" size={21} />
+        </button>
+      </div>
+  );
+}
+
+export function BioScan({ member, alerts, crew, dispatch }) {
   const [sensor, setSensor] = useState(0);
   const [zoom, setZoom] = useState(false);
   const channel = channels[sensor];
   const levels = sensorAlerts(alerts, member.id);
   return (
-    <section className="panel bioscan">
-      <PanelHead icon={ScanLine}>
-        Biometric scan
-      </PanelHead>
-      <div className="patient-plate"><strong>{member.name}</strong><Badge value={member.status} /></div>
+    <section className="panel bioscan" aria-label="Biometric scan">
+      <CrewPicker member={member} crew={crew} dispatch={dispatch} />
       <div className={"scan-window " + (zoom ? "magnified" : "")}>
         <div className="scan-scale" />
         <div className="scan-subject">
@@ -261,7 +297,7 @@ export function BioScan({ member, alerts }) {
       <div className="scan-readout">
         <Crosshair size={14} />
         <span>
-          CH–0{sensor + 1} / {channel.code}
+          {channel.label}
           {levels.has(channel.field) && <span className="sensor-finding" data-anomaly={levels.get(channel.field)}> · {levels.get(channel.field)}</span>}
         </span>
         <b>
@@ -272,8 +308,12 @@ export function BioScan({ member, alerts }) {
   );
 }
 
+const pathToEarth = "M4 32 C76 4 244 4 316 32";
+const pathToShip = "M316 42 C244 70 76 70 4 42";
+
 export function RelayDiagram({ state, earth = false }) {
   const { online, profile } = state;
+  const arrow = useId();
   const cue = useMissionCue(state, relayChanges);
   const outbound = !earth && online && cue?.sent.length > 0;
   const returning = online && cue?.returning.length > 0;
@@ -281,47 +321,42 @@ export function RelayDiagram({ state, earth = false }) {
   const confirmed = cue?.confirmed.length > 0;
   return (
     <div
-      className={"relay-diagram " + (online ? "" : "offline")}
-      aria-label={
-        online ? "Deep-space link available" : "Deep-space link interrupted"
-      }
+      className={"earth-route" + (online ? "" : " offline")}
+      role="group" aria-label="Signal travel between spacecraft and Earth"
     >
-      <div className="relay-node">
+      <div className="route-end">
         {confirmed && <i key={cue.minute} className="relay-receipt" aria-hidden="true" />}
-        <Satellite size={25} strokeWidth={1.2} />
-        <span>VESSEL</span>
+        <Satellite size={30} strokeWidth={1.4} aria-hidden="true" />
+        <span>Spacecraft</span>
       </div>
-      <div className="radio-path">
-        <i />
-        <span>{online ? linkProfiles[profile].label.toUpperCase() + " / ONE WAY" : "BLACKOUT"}</span>
-        <i />
-        {outbound && <div key={"tx" + cue.minute} className="relay-transfer outbound" aria-hidden="true" />}
-        {returning && <div key={"ack" + cue.minute} className="relay-transfer returning" aria-hidden="true" />}
-      </div>
-      <div className="relay-node">
-        {received && <i key={cue.minute} className="relay-receipt" aria-hidden="true" />}
-        <svg
-          viewBox="0 0 36 36"
-          width="28"
-          height="28"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          aria-hidden="true"
-        >
-          <circle cx="18" cy="18" r="14" />
-          <g transform="rotate(-25 18 18)">
-            <ellipse cx="18" cy="18" rx="6" ry="14" />
-            <path d="M4 18h28M7 10q11 5 22 0M7 26q11-5 22 0" />
-          </g>
+      <div className="signal-route">
+        <svg viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id={arrow} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1 1 L7 4 L1 7" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          </marker></defs>
+          {[pathToEarth, pathToShip].map(path => (
+            <path key={path} d={path} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke"
+              pathLength="100" strokeDasharray={online ? undefined : "40 20 40"} markerEnd={online ? "url(#" + arrow + ")" : undefined} />
+          ))}
+          {outbound && <circle className="route-packet" key={"send" + cue.minute} r="3">
+            <animateMotion dur="1.2s" path={pathToEarth} />
+          </circle>}
+          {returning && <circle className="route-packet" key={"reply" + cue.minute} r="3">
+            <animateMotion dur="1.2s" path={pathToShip} />
+          </circle>}
         </svg>
-        <span>EARTH</span>
+        <span>{online ? linkProfiles[profile].label + " each way" : "Signal lost"}</span>
+      </div>
+      <div className="route-end">
+        {received && <i key={cue.minute} className="relay-receipt" aria-hidden="true" />}
+        <Earth size={30} strokeWidth={1.4} aria-hidden="true" />
+        <span>Earth</span>
       </div>
       <div className="relay-activity" role="status">
-        {outbound && <span>TX → {cue.sent.join(", ")}</span>}
-        {received && <span>RX {cue.received.join(", ")}</span>}
-        {returning && <span>ACK ← {cue.returning.join(", ")}</span>}
-        {confirmed && <span>ACK ✓ {cue.confirmed.join(", ")}</span>}
+        {outbound && <span>Sent {cue.sent.join(", ")}</span>}
+        {received && <span>Received on Earth {cue.received.join(", ")}</span>}
+        {returning && <span>Returning receipt {cue.returning.join(", ")}</span>}
+        {confirmed && <span>Delivery confirmed {cue.confirmed.join(", ")}</span>}
       </div>
     </div>
   );
@@ -347,7 +382,7 @@ export function EventTable({ events }) {
 export function MarkerTrends({ member, sol }) {
   return (
     <section className="panel trend-panel">
-      <PanelHead icon={Activity} end="14 SOLS">Baseline trends</PanelHead>
+      <PanelHead icon={Activity} end="14 sols">Health trends</PanelHead>
       <div className="trend-series">
         {biomarkers.map((marker) => {
           const values = markerHistory(member, marker);
@@ -369,70 +404,34 @@ export function MarkerTrends({ member, sol }) {
           );
         })}
       </div>
-      <div className="trend-key"><span>SOL {String(sol - 14).padStart(3,"0")}</span><span>NOW</span></div>
-      <Link className="instrument-link" to="/commander/anomaly-detection">Inspect drift <ArrowUpRight size={14} /></Link>
+      <div className="trend-key"><span>Sol {sol - 14}</span><span>Now</span></div>
+      <Link className="instrument-link" to="/commander/anomaly-detection">Compare with baseline <ArrowUpRight size={14} /></Link>
     </section>
   );
 }
 
-export function Monitor({ state, dispatch, member, earth = false }) {
+export function Monitor({ state, dispatch, member }) {
   const [paused, setPaused] = useState(false);
   return (
     <>
-      <Roster state={state} dispatch={dispatch} strip />
       <div className="monitor-grid flight-instruments">
-        <BioScan member={member} alerts={state.alerts} />
+        <BioScan member={member} alerts={state.alerts} crew={state.crew} dispatch={dispatch} />
         <VitalPanel member={member} paused={paused} setPaused={setPaused} />
         <MarkerTrends member={member} sol={42 + Math.floor(state.minute / 1440)} />
       </div>
-      <div className="lower-grid">
-        <section className="panel events">
-          <PanelHead
-            icon={List}
-            end={
-              <Link
-                to={
-                  earth ? "/earth/received-alerts" : "/commander/crew-history"
-                }
-              >
-                {earth ? "ALERTS" : "VIEW LOG"} <ArrowUpRight size={12} />
-              </Link>
-            }
-          >
-            {earth ? "Received events" : "Mission events"}
-          </PanelHead>
-          <EventTable events={state.events.slice(0, 3)} />
-        </section>
-        <section className="panel relay">
-          <PanelHead
-            icon={Radio}
-            end={
-              <Link
-                to={
-                  earth
-                    ? "/earth/packet-monitoring"
-                    : "/commander/dtn-communication"
-                }
-              >
-                OPEN RELAY <ArrowUpRight size={12} />
-              </Link>
-            }
-          >
-            Deep-space link
-          </PanelHead>
-          <RelayDiagram state={state} earth={earth} />
-          <div className="link-summary">
-            <Badge value={state.online ? "Connected" : "Blackout"} />
-            <span>
-              {state.packets
-                .filter((p) => p.state === "Queued")
-                .length.toString()
-                .padStart(2, "0")}{" "}
-              PACKETS QUEUED
-            </span>
-          </div>
-        </section>
-      </div>
+      <section className="panel monitor-relay">
+        <PanelHead icon={Radio} end={<Link to="/commander/dtn-communication">View transmissions <ArrowUpRight size={13} /></Link>}>
+          Communications with Earth
+        </PanelHead>
+        <div className="monitor-link-body">
+          <RelayDiagram state={state} />
+          <dl className="relay-readings">
+            <div><dt>Connection</dt><dd><Badge value={state.online ? "Connected" : "Blackout"} /></dd></div>
+            <div><dt>Waiting to send</dt><dd>{state.packets.filter(p => p.state === "Queued").length}</dd></div>
+            <div><dt>In transit</dt><dd>{state.packets.filter(p => p.state === "In flight").length}</dd></div>
+          </dl>
+        </div>
+      </section>
     </>
   );
 }

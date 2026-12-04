@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import "./styles/console.css";
 import "./styles/stations.css";
 import "./styles/flight-deck.css";
+import "./styles/instrument-palette.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

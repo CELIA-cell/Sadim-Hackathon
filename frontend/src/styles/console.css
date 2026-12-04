@@ -1,6 +1,3 @@
-@import "@fontsource/chakra-petch/latin-500.css";
-@import "@fontsource/chakra-petch/latin-600.css";
-@import "@fontsource/chakra-petch/latin-700.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
@@ -30,7 +27,7 @@
   --warning-surface: #31291f;
   --warning-edge: #806a51;
   --mono: "IBM Plex Mono", Consolas, monospace;
-  --display: "Chakra Petch", "Bahnschrift", sans-serif;
+  --display: "Segoe UI", Arial, sans-serif;
   font-family: var(--display);
   background: var(--bg);
   color: var(--ink);
@@ -179,9 +176,8 @@ svg {
   gap: 10px;
 }
 .brand span {
-  font: 700 29px/0.95 var(--display);
-  letter-spacing: 0.09em;
-  transform: skew(-6deg);
+  font: 600 26px/1 var(--display);
+  letter-spacing: -.035em;
   color: var(--ink);
 }
 .brand-divider {
@@ -368,7 +364,6 @@ h1 {
 }
 .lamp,
 .sensor-led,
-.status i,
 .scan-mode i {
   width: 6px;
   height: 6px;
@@ -520,15 +515,8 @@ h1 {
   color: var(--nominal);
   white-space: nowrap;
 }
-.status i {
-  width: 5px;
-  height: 5px;
-}
 .roster-entry .status {
   margin-top: 6px;
-}
-.roster-entry .status i {
-  border-radius: 50%;
 }
 .crew-chevron {
   position: absolute;
@@ -896,7 +884,7 @@ h1 {
   display: grid;
   justify-items: center;
   gap: 3px;
-  color: var(--trace);
+  color: var(--accent);
 }
 .relay-node span {
   font-size: 8px;
