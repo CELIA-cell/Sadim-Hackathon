@@ -1,0 +1,83 @@
+.console { isolation: isolate; }
+
+.cosmic-background-effects {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+  --cosmic-x: 0px;
+  --cosmic-y: 0px;
+}
+
+.cosmic-nebula,
+.cosmic-stars {
+  position: absolute;
+  inset: -36px;
+}
+
+.cosmic-nebula {
+  background:
+    radial-gradient(ellipse at 72% 14%, #52585d2e, transparent 40%),
+    radial-gradient(ellipse at 16% 84%, #47494b22, transparent 43%);
+}
+
+.cosmic-stars {
+  translate: calc(var(--cosmic-x) * var(--depth)) calc(var(--cosmic-y) * var(--depth));
+  transition: translate 240ms ease-out;
+  animation: star-drift var(--period) ease-in-out infinite alternate;
+}
+
+.cosmic-stars-back {
+  --depth: .25;
+  --period: 38s;
+  color: #c7cbcd70;
+  background-size: 131px 125px;
+  background-image:
+    radial-gradient(circle at 9% 14%, currentColor .6px, transparent 1px),
+    radial-gradient(circle at 73% 36%, currentColor .7px, transparent 1.2px),
+    radial-gradient(circle at 36% 82%, currentColor .6px, transparent 1.1px),
+    radial-gradient(circle at 54% 59%, currentColor .5px, transparent 1px);
+}
+.cosmic-stars-middle {
+  --depth: .62;
+  --period: 29s;
+  color: #d9dfe29c;
+  background-size: 239px 187px;
+  background-image:
+    radial-gradient(circle at 13% 57%, currentColor .8px, transparent 1.3px),
+    radial-gradient(circle at 63% 24%, currentColor .7px, transparent 1.2px),
+    radial-gradient(circle at 85% 92%, currentColor .6px, transparent 1.2px);
+}
+.cosmic-stars-front {
+  --depth: 1;
+  --period: 22s;
+  color: #f3f4f3cb;
+  background-size: 347px 263px;
+  background-image:
+    radial-gradient(circle at 27% 74%, currentColor .9px, #d9dfe233 1.5px, transparent 3px),
+    radial-gradient(circle at 87% 29%, currentColor .8px, transparent 1.4px);
+}
+
+.cosmic-click-ripple {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  translate: -50% -50%;
+  animation: cosmic-ripple 650ms ease-out forwards;
+}
+@keyframes star-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(calc(18px * var(--depth)), calc(-12px * var(--depth))); }
+}
+@keyframes cosmic-ripple {
+  from { transform: scale(.15); opacity: .65; }
+  to { transform: scale(1.35); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-stars { translate: none; animation: none; transition: none; }
+  .cosmic-click-ripple { display: none; }
+}

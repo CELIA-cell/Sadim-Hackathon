@@ -1,0 +1,190 @@
+/* Skin shared by the onboard instrument bank and ground receiver. */
+
+.masthead { background: var(--plate); border-top-color: var(--edge); }
+.page-title h1 { letter-spacing: -.035em; }
+.panel-head {
+  background: var(--header);
+  border-bottom-color: var(--line);
+}
+.panel-end { color: var(--muted); }
+.instrument-link, .trend-key, .scan-channels {
+  display: flex;
+  align-items: center;
+}
+.flight-instruments {
+  grid-template-columns: minmax(240px, 1.04fr) minmax(300px, 1.32fr) minmax(185px, .72fr);
+  gap: 12px;
+}
+.flight-instruments .scan-window { min-height: 255px; }
+.scan-window {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg,var(--grid-line) 1px, transparent 1px);
+}
+.scan-subject { top: 4%; height: 122%; }
+.patient-plate { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--accent); color: var(--on-accent); padding: 5px 14px; }
+.patient-plate strong { font: 600 16px var(--display); letter-spacing: .035em; text-transform: uppercase; }
+.patient-plate .status { color: var(--on-accent); }
+.patient-plate:has(.advisory) { background: var(--warning); }
+.patient-plate:has(.critical) { background: var(--critical); }
+.scan-channels { border-top: 1px solid var(--line); }
+.scan-channels button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+.scan-channels button + button { border-left: 1px solid var(--line); }
+.scan-channels button[aria-pressed=true] { background: var(--active); color: var(--accent); }
+.scan-readout { padding-block: 8px; }
+.trend-panel { display: flex; flex-direction: column; }
+.trend-series { display: grid; grid-template-rows: repeat(3, 1fr); flex: 1; padding-inline: 15px; }
+.trend { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 8px 0 2px; }
+.trend + .trend { border-top: 1px solid var(--faint); }
+.trend > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.trend span { color: var(--muted); font-size: 13px; }
+.trend b { font: 500 16px var(--display); color: var(--ink); }
+.trend small { font: 10px var(--mono); color: var(--muted); }
+.trend svg { width: 100%; height: 36px; overflow: visible; color: var(--trace); }
+.trend line { stroke: var(--edge); stroke-dasharray: 3 4; }
+.trend .trend-reference { font-size: 9px; color: var(--muted); }
+.trend.advisory svg { color: var(--warning); }
+.trend.critical svg { color: var(--critical); }
+.trend-key {
+  justify-content: space-between;
+  padding: 0 15px 10px;
+  color: var(--dim);
+  font: 9px var(--mono);
+}
+.instrument-link {
+  justify-content: space-between;
+  padding: 9px 15px;
+  border-top: 1px solid var(--line);
+  font: 10px var(--mono);
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--surface);
+}
+.flight-instruments .signal-number { font-variant-numeric: tabular-nums; }
+.flight-instruments .signal { padding: 10px 15px; }
+.flight-instruments .signal-label { font-size: 11px; }
+.hold, .zoom { min-height: 24px; }
+.signal-label small, .crew-code { color: var(--dim); }
+.forecast-plot > svg { max-height: 285px; }
+.forecast-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px 4px;
+  color: var(--accent);
+}
+.forecast-summary div { display: grid; }
+.forecast-summary span { color: var(--muted); text-transform: uppercase; font: 10px var(--mono); }
+.forecast-summary strong { font: 500 30px var(--display); }
+.forecast-summary small { color: var(--dim); font: 11px var(--mono); }
+.forecast-caption { padding: 9px 16px; color: var(--muted); border-top: 1px solid var(--faint); font-size: 13px; }
+.callout.warning { border-color: var(--warning); }
+.context-link { margin-top: 14px; }
+.context-link a { min-height: 32px; }
+.packet-transit {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 4px;
+}
+.packet-transit li {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  font: 10px var(--mono);
+  color: var(--dim);
+}
+.packet-transit li::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  background: var(--plate);
+  border: 1px solid currentColor;
+}
+.packet-transit li.reached { color: var(--accent); border-color: var(--edge); }
+.packet-transit li.reached::before { background: currentColor; }
+.packet-transit li[aria-current] { font-weight: 500; }
+
+@media (min-width: 1020px) {
+  .console {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+  .masthead { grid-column: 1/-1; }
+  .mast-inner { max-width: none; padding-inline: 23px; }
+  .nav {
+    grid-column: 1;
+    grid-row: 2/4;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    background: var(--plate);
+  }
+  .nav-inner {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 0;
+    overflow: visible;
+  }
+  .nav a {
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 75px;
+    padding: 10px 3px;
+    gap: 8px;
+    border: 0;
+    text-align: center;
+    font: 500 10px/1.25 var(--display);
+    letter-spacing: .025em;
+    text-transform: uppercase;
+  }
+  .nav a svg { width: 21px; height: 21px; }
+  .nav a[aria-current] { background: var(--active); box-shadow: inset 3px 0 var(--accent); }
+  .nav a b { position: absolute; top: 9px; right: 19px; }
+  .workspace, .station-footer { grid-column: 2; padding-inline: clamp(16px, 2vw, 36px); }
+  .workspace { padding-top: clamp(16px, 2.2vh, 28px); }
+  .page-title { margin-bottom: 17px; }
+  .page-title h1 { font-size: clamp(34px, 2.8vw, 46px); }
+  .station-footer { margin-top: 0; }
+}
+@media (min-width: 801px) and (max-width: 1180px) {
+  .flight-instruments { grid-template-columns: minmax(205px, 1fr) minmax(240px, 1.2fr) minmax(160px, .75fr); }
+  .trend > div { flex-wrap: wrap; gap: 1px 5px; }
+  .flight-instruments .signal-number { min-width: 68px; }
+}
+@media (max-width: 800px) {
+  .flight-instruments { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .trend-panel { grid-column: 1/-1; }
+  .trend-series { grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: auto; gap: 16px; }
+  .trend + .trend { border: 0; }
+}
+@media (max-width: 590px) {
+  .nav-inner { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; padding: 0; }
+  .nav a { min-height: 38px; padding: 6px 2px; gap: 4px; justify-content: center; font-size: 11px; }
+  .nav a:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .nav a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+  .flight-instruments { display: flex; }
+  .flight-instruments .scan-window { min-height: 240px; height: 240px; }
+  .trend-series { grid-template-columns: 1fr; grid-template-rows: auto; gap: 0; }
+  .trend { grid-template-columns: 1fr 1fr; align-items: center; gap: 14px; padding-block: 6px; }
+  .trend + .trend { border-top: 1px solid var(--faint); }
+  .trend > div { flex-direction: column; gap: 0; }
+  .trend .trend-reference { grid-column: 2; margin-top: -6px; }
+  .page-title { flex-wrap: wrap; }
+  .page-title h1 { overflow-wrap: anywhere; }
+  .plate-body { min-width: 0; }
+}

@@ -1,0 +1,108 @@
+/* Entrée de page, en cascade */
+.page-enter > * > * {
+  animation: riseIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.page-enter > * > *:nth-child(1) { animation-delay: 0.02s; }
+.page-enter > * > *:nth-child(2) { animation-delay: 0.08s; }
+.page-enter > * > *:nth-child(3) { animation-delay: 0.14s; }
+.page-enter > * > *:nth-child(4) { animation-delay: 0.20s; }
+.page-enter > * > *:nth-child(5) { animation-delay: 0.26s; }
+.page-enter > * > *:nth-child(6) { animation-delay: 0.32s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Halo qui suit la souris */
+.stat-card, .dashboard-panel, .crew-card,
+.earth-stat-card, .earth-panel { position: relative; }
+
+.stat-card::after, .dashboard-panel::after, .crew-card::after,
+.earth-stat-card::after, .earth-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(197, 139, 232, 0.16),
+    transparent 70%
+  );
+}
+.stat-card:hover::after, .dashboard-panel:hover::after, .crew-card:hover::after,
+.earth-stat-card:hover::after, .earth-panel:hover::after { opacity: 1; }
+
+/* Cartes cliquables */
+.stat-link { display: block; color: inherit; cursor: pointer; }
+.stat-link:hover .stat-card-icon { transform: scale(1.1) rotate(-6deg); }
+.stat-card.critical .stat-card-value { color: var(--status-critical); }
+
+/* Retour tactile */
+button:active:not(:disabled) { transform: scale(0.97); }
+.sidebar-link svg, .earth-sidebar-link svg { transition: transform 0.2s ease; }
+.sidebar-link:hover svg, .earth-sidebar-link:hover svg { transform: translateX(3px); }
+
+/* Alertes critiques qui pulsent */
+.alert-indicator.critical,
+.priority-badge.critical,
+.earth-priority.critical {
+  animation: criticalPulse 2s ease-in-out infinite;
+}
+@keyframes criticalPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 120, 145, 0.45); }
+  50%      { box-shadow: 0 0 0 7px rgba(240, 120, 145, 0); }
+}
+
+.status-critical {
+  color: var(--status-critical);
+  background: rgba(240, 120, 145, 0.14);
+}
+
+/* Chargement */
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Toasts */
+.toast-stack {
+  position: fixed; right: 24px; bottom: 24px; z-index: 100;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.toast {
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--status-nominal);
+  box-shadow: var(--glow-purple);
+  font-size: 14px;
+  animation: toastIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.toast.error { border-left-color: var(--status-critical); }
+.toast.warning { border-left-color: var(--status-advisory); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Horloge et statut DTN du Topbar */
+.mission-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.dtn-status.delayed .dtn-status-dot { background: var(--status-advisory); }
+.dtn-status.disconnected .dtn-status-dot { background: var(--status-critical); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

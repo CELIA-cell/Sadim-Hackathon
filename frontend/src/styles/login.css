@@ -1,0 +1,400 @@
+/* =========================================
+   BIOASTRA - PROFILE SELECTION
+   ========================================= */
+
+/* Main page */
+
+.login-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 28px 6%;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 45%,
+      rgba(100, 44, 130, 0.20),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(145, 75, 180, 0.13),
+      transparent 35%
+    ),
+    #16091F;
+}
+
+/* Header */
+
+.login-header {
+  display: flex;
+  align-items: center;
+
+  position: relative;
+  z-index: 2;
+
+  transform: translateY(-25px);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-symbol {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(197, 139, 232, 0.4);
+  border-radius: 13px;
+
+  color: var(--pink-light);
+  box-shadow: var(--glow-purple);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-brand h2 {
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+/* Profile container */
+
+.profile-container {
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  position: relative;
+  z-index: 1;
+
+  transform: translateY(-15px);
+}
+
+/* Welcome heading */
+
+.profile-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.profile-heading h1 {
+  font-size: clamp(38px, 6vw, 60px);
+  line-height: 1.17;
+  letter-spacing: -2px;
+  font-weight: 700;
+}
+
+.profile-heading .gradient-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* Slogan */
+
+.profile-slogan {
+  position: relative;
+  display: inline-block;
+
+  margin: 18px auto 0;
+  padding-bottom: 16px;
+
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(15px, 2vw, 20px);
+  letter-spacing: 0.6px;
+  line-height: 1.5;
+
+  background: linear-gradient(
+    90deg,
+    #C58BE8 0%,
+    #F3D4FA 50%,
+    #C58BE8 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 0 25px rgba(197, 139, 232, 0.35);
+
+  animation: sloganShine 6s linear infinite;
+}
+
+/* Small glowing line under the slogan */
+
+.profile-slogan::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+
+  width: 70px;
+  height: 2px;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #C58BE8,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(197, 139, 232, 0.7);
+}
+
+@keyframes sloganShine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Profile cards */
+
+.profile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.profile-card {
+  width: 100%;
+  min-height: 190px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  text-align: center;
+
+  background: rgba(41, 21, 53, 0.82);
+
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+
+  color: var(--text-primary);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hover */
+
+.profile-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--purple-light);
+
+  background: rgba(70, 35, 88, 0.65);
+
+  box-shadow: var(--glow-purple);
+}
+
+/* Keyboard focus */
+
+.profile-card:focus-visible {
+  outline: 2px solid var(--pink-light);
+  outline-offset: 4px;
+}
+
+/* Profile icons */
+
+.profile-card-icon {
+  width: 54px;
+  height: 54px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--pink-light);
+
+  background: rgba(197, 139, 232, 0.13);
+
+  border-radius: 13px;
+
+  margin-bottom: 20px;
+}
+
+/* Profile titles */
+
+.profile-card-info {
+  width: 100%;
+}
+
+.profile-card-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+
+  transition: color 0.25s ease;
+}
+
+.profile-card:hover .profile-card-info h3 {
+  color: var(--pink-light);
+}
+
+/* Background decorations */
+
+.login-orb {
+  position: absolute;
+  border-radius: 50%;
+
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.orb-one {
+  width: 400px;
+  height: 400px;
+
+  top: 15%;
+  left: -250px;
+
+  background: radial-gradient(
+    circle,
+    rgba(115, 50, 145, 0.12),
+    transparent 70%
+  );
+}
+
+.orb-two {
+  width: 500px;
+  height: 500px;
+
+  bottom: -300px;
+  right: -200px;
+
+  background: radial-gradient(
+    circle,
+    rgba(174, 91, 208, 0.13),
+    transparent 70%
+  );
+}
+
+/* Stars */
+
+.stars {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.stars-one {
+  background-image:
+    radial-gradient(
+      2px 2px at 20% 30%,
+      #E8B9F4 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 70% 20%,
+      white 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 2px at 85% 65%,
+      #C58BE8 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 40% 80%,
+      white 50%,
+      transparent 100%
+    );
+
+  background-size: 350px 300px;
+}
+
+.stars-two {
+  background-image:
+    radial-gradient(
+      1px 1px at 15% 65%,
+      white 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 2px at 60% 45%,
+      #E8B9F4 50%,
+      transparent 100%
+    );
+
+  background-size: 270px 250px;
+  opacity: 0.2;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .profile-container {
+    max-width: 750px;
+  }
+
+  .profile-cards {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 650px) {
+  .login-page {
+    padding: 22px 18px;
+  }
+
+  .profile-container {
+    margin: 0 auto;
+    transform: translateY(-10px);
+  }
+
+  .profile-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .profile-heading {
+    margin-bottom: 30px;
+  }
+
+  .profile-card {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-brand h2 {
+    font-size: 16px;
+  }
+
+  .profile-heading h1 {
+    font-size: 35px;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+}

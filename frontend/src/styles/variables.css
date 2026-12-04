@@ -1,0 +1,35 @@
+
+:root {
+  /* Main backgrounds */
+  --bg-primary: #16091F;
+  --bg-secondary: #20102B;
+  --bg-card: #291535;
+  --bg-card-hover: #351C43;
+
+  /* Purple palette */
+  --purple-dark: #54266F;
+  --purple-main: #9251B8;
+  --purple-light: #C58BE8;
+  --pink-light: #E8B9F4;
+
+  /* Text */
+  --text-primary: #F7F0FA;
+  --text-secondary: #B8AABD;
+  --text-muted: #82758C;
+
+  /* Status */
+  --status-nominal: #65D6A2;
+  --status-advisory: #E9BD68;
+  --status-critical: #F07891;
+
+  /* Borders and effects */
+  --border-color: rgba(197, 139, 232, 0.18);
+  --glow-purple: 0 0 25px rgba(146, 81, 184, 0.2);
+
+  /* General */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --sidebar-width: 260px;
+}
