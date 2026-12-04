@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Local environment variables
+.env
+
+# SQLite database files
+storage/*.db
+storage/*.sqlite
+storage/*.sqlite3
+storage/*.db-wal
+storage/*.db-shm
+
+# Generated processed data
+data/processed/
+
+# Dataset archive
+track3_bioastra.zip
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
