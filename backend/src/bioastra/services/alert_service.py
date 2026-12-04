@@ -2,11 +2,15 @@ import uuid
 
 from bioastra.repositories import (
     alert_repository,
+    health_repository,
     inventory_repository,
-    live_dtn_repository,
     mission_config_repository,
 )
-from bioastra.services import health_service, live_dtn_service
+from bioastra.services import (
+    health_service,
+    live_dtn_service,
+    simulation_service,
+)
 
 
 def _build_dtn_payload(alert, assessment):
@@ -33,12 +37,16 @@ def _send_critical_to_earth(alert, assessment):
     return message["message_id"]
 
 
+# ---------------------------------------------------------------------
+# Scan: open / escalate alerts from the live assessment
+# ---------------------------------------------------------------------
+
 def scan_alerts():
     """Assess every astronaut and open/escalate alerts. Idempotent."""
 
     created, escalated, unchanged, nominal = [], [], [], []
 
-    for crew_id in health_service.health_repository.get_crew_ids():
+    for crew_id in health_repository.get_crew_ids():
         assessment = health_service.assess_crew(crew_id)
 
         if assessment is None or assessment["triage"] not in ("Advisory", "Critical"):
@@ -100,6 +108,57 @@ def scan_alerts():
         "nominal_or_insufficient_crew": nominal,
     }
 
+
+# ---------------------------------------------------------------------
+# Demo / integration test: alert created from a simulated scenario
+# ---------------------------------------------------------------------
+
+def create_from_simulation(crew_id, scenario, link_profile_id="MARS_22M"):
+    """Create a real alert from a simulated scenario. Returns (result, error)."""
+
+    simulation = simulation_service.run_simulation(
+        crew_id, scenario, link_profile_id)
+
+    if simulation["first_alert_minute"] is None:
+        return {
+            "created": False,
+            "reason": "scenario raised no alert",
+            "simulation": {"scenario": scenario, "engine": simulation["engine"]},
+        }, None
+
+    if alert_repository.get_open_for_crew(crew_id):
+        return None, "open_alert_exists"
+
+    critical = simulation["first_critical_minute"] is not None
+    minute = (simulation["first_critical_minute"] if critical
+              else simulation["first_alert_minute"])
+    point = next(t for t in simulation["timeline"] if t["minute"] == minute)
+    decision = simulation["decision_at_first_alert"] or {}
+    action_ready = decision.get("status") == "available_for_review"
+
+    alert = alert_repository.create_alert({
+        "alert_id": str(uuid.uuid4()),
+        "crew_id": crew_id,
+        "level": "CRITICAL" if critical else "ADVISORY",
+        "score": point["score"],
+        "driver": None,
+        "indication": decision.get("indication"),
+        "recommended_action_id": decision.get("action_id") if action_ready else None,
+        "action_status": "PROPOSED" if action_ready else "NONE",
+        "detected_at_utc": point["timestamp"],
+    })
+
+    if critical:
+        message_id = _send_critical_to_earth(alert, {"drivers": []})
+        alert = alert_repository.update_alert(
+            alert["alert_id"], dtn_message_id=message_id)
+
+    return {"created": True, "alert": alert, "decision": decision}, None
+
+
+# ---------------------------------------------------------------------
+# Alert lifecycle
+# ---------------------------------------------------------------------
 
 def list_alerts(status=None, level=None, crew_id=None, limit=100):
     alerts = alert_repository.list_alerts(status, level, crew_id, limit)

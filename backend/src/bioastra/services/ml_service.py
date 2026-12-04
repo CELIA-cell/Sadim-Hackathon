@@ -1,6 +1,7 @@
 """ML integration: remote ML service first, local fallback otherwise."""
 import logging
 import math
+import time
 import warnings
 
 import httpx
@@ -26,10 +27,15 @@ DIRECTION = np.array([1.0, -1.0, 1.0, 1.0, -1.0, 1.0])
 # Floors on residual noise (half of the ridge-model residual scales).
 NOISE_FLOOR = np.array([6.96, 3.17, 2.88, 1.56, 0.16, 0.073]) * 0.5
 
-ADVISORY_THRESHOLD = 2.2
+ADVISORY_THRESHOLD = 1.4
 CRITICAL_THRESHOLD = 2.86
+FAMILY_MIN = 1.2          # a sensor family counts as "deviating" above this
+MIN_FAMILIES = 2          # independent families required to raise an alert
 CONFIRM_STEPS = 3
-MIN_BASELINE_ROWS = 288  # one day at 5-minute sampling
+MIN_BASELINE_ROWS = 288   # one day at 5-minute sampling
+
+REMOTE_RETRY_SECONDS = 30
+_remote_retry_at = 0.0
 
 
 def _clean(value):
@@ -39,24 +45,35 @@ def _clean(value):
     return value if math.isfinite(value) else None
 
 
+# ---------------------------------------------------------------------
+# Remote ML service
+# ---------------------------------------------------------------------
+
 def _call_remote(rows):
+    global _remote_retry_at
+
+    if time.monotonic() < _remote_retry_at:
+        return None
+
     try:
         response = httpx.post(
             f"{settings.ML_SERVICE_URL}/assess",
             json={"rows": rows},
-            timeout=10.0,
+            timeout=httpx.Timeout(10.0, connect=1.0),
         )
         response.raise_for_status()
         results = response.json().get("results")
 
         if not isinstance(results, list) or len(results) != len(rows):
             logger.warning("ML service returned an unexpected payload")
+            _remote_retry_at = time.monotonic() + REMOTE_RETRY_SECONDS
             return None
 
         return results
 
     except Exception as exc:
         logger.info("ML service unavailable, using local fallback: %s", exc)
+        _remote_retry_at = time.monotonic() + REMOTE_RETRY_SECONDS
         return None
 
 
@@ -80,6 +97,10 @@ def _normalize_remote(item, row):
         "engine": "ml_service",
     }
 
+
+# ---------------------------------------------------------------------
+# Local fallback engine
+# ---------------------------------------------------------------------
 
 def _insufficient(rows):
     return [{
@@ -127,7 +148,38 @@ def _assess_local(rows, n_baseline):
     count = finite.sum(axis=1)
     squares = np.where(finite, smooth ** 2, 0.0)
     score = np.sqrt(squares.sum(axis=1) / np.maximum(count, 1))
+
+    # --- Context evidence: low sleep or high radiation boosts the score ---
+    sleep = pd.to_numeric(df["sleep_hours_last_24h"], errors="coerce")
+    radiation = pd.to_numeric(df["ambient_radiation_usv_hr"], errors="coerce")
+
+    sleep_base = sleep.iloc[:n_baseline]
+    sleep_sd = max(float(sleep_base.std() or 0.0), 0.3)
+    sleep_dev = ((sleep_base.mean() - sleep) / sleep_sd).clip(lower=0)
+
+    rad_median = float(radiation.iloc[:n_baseline].median() or 0.0)
+    if rad_median > 0:
+        rad_dev = ((radiation / rad_median - 1.0) / 0.5).clip(lower=0)
+    else:
+        rad_dev = pd.Series(0.0, index=df.index)
+
+    context = (
+        pd.concat([sleep_dev, rad_dev], axis=1).max(axis=1)
+        .rolling(12, min_periods=1).mean().fillna(0.0).to_numpy()
+    )
+    score = score * (1.0 + 0.2 * np.minimum(context, 2.0))
+
     score[count < 4] = np.nan
+
+    # --- Corroboration: >= MIN_FAMILIES independent sensor families ---
+    adverse_abs = np.abs(np.nan_to_num(smooth))
+    families = np.column_stack([
+        adverse_abs[:, [0, 1]].max(axis=1),   # cardiac (HR, HRV)
+        adverse_abs[:, [2, 3]].max(axis=1),   # blood pressure
+        adverse_abs[:, 4],                    # SpO2
+        adverse_abs[:, 5],                    # temperature
+    ])
+    corroborated = (families >= FAMILY_MIN).sum(axis=1) >= MIN_FAMILIES
 
     raw = np.where(
         np.isfinite(score),
@@ -135,6 +187,7 @@ def _assess_local(rows, n_baseline):
                  np.where(score >= ADVISORY_THRESHOLD, 1, 0)),
         -1,
     )
+    raw = np.where((raw > 0) & ~corroborated, 0, raw)
 
     # A level must hold for CONFIRM_STEPS consecutive samples.
     level = (
@@ -172,6 +225,10 @@ def _assess_local(rows, n_baseline):
     return results
 
 
+# ---------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------
+
 def assess_rows(rows, n_baseline=None, use_remote=True):
     """One normalized result per input row (rows sorted oldest -> newest).
 
@@ -193,7 +250,10 @@ def assess_rows(rows, n_baseline=None, use_remote=True):
 
 def ml_status():
     try:
-        response = httpx.get(f"{settings.ML_SERVICE_URL}/health", timeout=2.0)
+        response = httpx.get(
+            f"{settings.ML_SERVICE_URL}/health",
+            timeout=httpx.Timeout(2.0, connect=1.0),
+        )
         response.raise_for_status()
         return {"remote_available": True, "url": settings.ML_SERVICE_URL}
     except Exception:

@@ -17,7 +17,7 @@ class Settings(BaseSettings):
 
     FRONTEND_URL: str = "http://localhost:5173"
 
-    ML_SERVICE_URL: str = "http://localhost:8001"
+    ML_SERVICE_URL: str = "http://127.0.0.1:8001"
 
     DATABASE_URL: str = "sqlite+aiosqlite:///./bioastra.db"
 
