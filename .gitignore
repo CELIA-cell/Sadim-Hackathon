@@ -31,3 +31,9 @@ track3_bioastra.zip
 # OS
 .DS_Store
 Thumbs.db
+# Backend SQLite database
+backend/storage/*.db
+backend/storage/*.sqlite
+backend/storage/*.sqlite3
+backend/storage/*.db-wal
+backend/storage/*.db-shm

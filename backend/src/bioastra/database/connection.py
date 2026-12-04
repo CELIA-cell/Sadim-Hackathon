@@ -3,8 +3,10 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
-DATABASE_DIR = PROJECT_ROOT / "storage"
+BACKEND_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = BACKEND_ROOT.parent
+
+DATABASE_DIR = BACKEND_ROOT / "storage"
 DATABASE_PATH = DATABASE_DIR / "bioastra.db"
 
 
