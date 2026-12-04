@@ -8,7 +8,9 @@ from bioastra.database.schema import create_schema
 
 from bioastra.api.crew import router as crew_router
 from bioastra.api.health import router as health_router
-
+from bioastra.api.dtn import router as dtn_router
+from bioastra.api.countermeasures import router as countermeasures_router
+from bioastra.api.inventory import router as inventory_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -45,6 +47,22 @@ app.include_router(
 
 app.include_router(
     crew_router,
+    prefix="/api"
+)
+
+
+app.include_router(
+    dtn_router,
+    prefix="/api"
+)
+
+app.include_router(
+    countermeasures_router,
+    prefix="/api"
+)
+
+app.include_router(
+    inventory_router,
     prefix="/api"
 )
 
