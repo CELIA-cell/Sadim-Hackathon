@@ -25,3 +25,10 @@ def get_historical_packet_details(packet_id):
     return {
         "packet": packet
     }
+def get_history_stats():
+    rows = dtn_repository.get_history_stats()
+
+    return {
+        "total_packets": dtn_repository.get_historical_packet_count(),
+        "by_priority_and_status": rows,
+    }

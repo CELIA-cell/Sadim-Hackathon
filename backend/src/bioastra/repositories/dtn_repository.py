@@ -1,4 +1,3 @@
-
 from bioastra.database.connection import get_connection
 
 
@@ -56,3 +55,22 @@ def get_historical_packet_count():
         """).fetchone()
 
         return row["total"]
+
+
+def get_history_stats():
+
+    with get_connection() as connection:
+
+        rows = connection.execute("""
+            SELECT
+                priority,
+                status,
+                COUNT(*) AS packets,
+                ROUND(AVG(retransmit_count), 3) AS avg_retransmits,
+                ROUND(AVG(payload_bytes), 1) AS avg_payload_bytes
+            FROM dtn_historical_packets
+            GROUP BY priority, status
+            ORDER BY priority, status
+        """).fetchall()
+
+        return [dict(row) for row in rows]

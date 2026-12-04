@@ -14,7 +14,9 @@ dependencies = [
     "pydantic-settings",
     "sqlalchemy",
     "aiosqlite",
-    "httpx"
+    "httpx",
+    "pandas>=2.0",
+    "numpy>=1.26"
 ]
 
 [tool.setuptools.packages.find]

@@ -11,6 +11,9 @@ from bioastra.api.health import router as health_router
 from bioastra.api.dtn import router as dtn_router
 from bioastra.api.countermeasures import router as countermeasures_router
 from bioastra.api.inventory import router as inventory_router
+from bioastra.api.alerts import router as alert_router
+from bioastra.api.earth import router as earth_router
+from bioastra.api.simulation import router as simulation_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -75,3 +78,7 @@ def root():
         "status": "online",
         "message": "Backend running successfully"
     }
+
+app.include_router(alert_router, prefix="/api")
+app.include_router(earth_router, prefix="/api")
+app.include_router(simulation_router, prefix="/api")

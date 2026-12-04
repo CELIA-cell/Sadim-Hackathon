@@ -7,9 +7,6 @@ sqlalchemy
 aiosqlite
 httpx
 python-multipart
-fastapi
-uvicorn[standard]
-pydantic
 pandas>=2.0
-httpx
+numpy>=1.26
 pytest

@@ -231,3 +231,33 @@ CREATE TABLE IF NOT EXISTS dtn_acknowledgements (
 
 CREATE INDEX IF NOT EXISTS idx_dtn_ack_message
 ON dtn_acknowledgements(message_id);
+
+-- =====================================================
+-- Health alerts
+-- =====================================================
+
+CREATE TABLE IF NOT EXISTS alerts (
+    alert_id TEXT PRIMARY KEY,
+    crew_id TEXT NOT NULL,
+    level TEXT NOT NULL CHECK (level IN ('ADVISORY', 'CRITICAL')),
+    score REAL,
+    driver TEXT,
+    indication TEXT,
+    recommended_action_id TEXT,
+    status TEXT NOT NULL DEFAULT 'OPEN'
+        CHECK (status IN ('OPEN', 'ACKNOWLEDGED', 'RESOLVED')),
+    action_status TEXT NOT NULL DEFAULT 'NONE'
+        CHECK (action_status IN ('NONE', 'PROPOSED', 'VALIDATED', 'REJECTED')),
+    detected_at_utc TEXT NOT NULL,
+    created_at_utc TEXT NOT NULL,
+    updated_at_utc TEXT,
+    dtn_message_id TEXT,
+
+    FOREIGN KEY (crew_id) REFERENCES crew_members(crew_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_alerts_status
+ON alerts(status, level, created_at_utc);
+
+CREATE INDEX IF NOT EXISTS idx_alerts_crew
+ON alerts(crew_id, status);

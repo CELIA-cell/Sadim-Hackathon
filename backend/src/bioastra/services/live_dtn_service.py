@@ -125,3 +125,49 @@ def prepare_next_transmission(link_profile_id):
         "link_profile": profile,
         "message": message
     }
+
+DTN_HEADER_BYTES = 64
+
+
+def estimate_transmission(profile, payload_bytes):
+    """Simulated transfer time over a DTN link profile."""
+
+    bandwidth = profile["bandwidth_kbps"]
+    light_time = profile["one_way_light_time_sec"]
+
+    if bandwidth <= 0:
+        return {
+            "possible": False,
+            "reason": "COMMUNICATION_BLACKOUT",
+            "profile_id": profile["profile_id"],
+        }
+
+    total_bytes = payload_bytes + DTN_HEADER_BYTES
+    transmission = total_bytes * 8 / (bandwidth * 1000)
+
+    return {
+        "possible": True,
+        "profile_id": profile["profile_id"],
+        "total_bytes": total_bytes,
+        "transmission_seconds": round(transmission, 3),
+        "one_way_light_time_seconds": light_time,
+        "delivery_eta_seconds": round(transmission + light_time, 3),
+        "ack_round_trip_seconds": round(transmission + 2 * light_time, 3),
+    }
+
+
+def estimate_for_message(message, profile):
+    size = len(message["payload_json"].encode("utf-8"))
+    return estimate_transmission(profile, size)
+
+
+def mark_arrived(message_id):
+    return live_dtn_repository.mark_arrived(message_id)
+
+
+def acknowledge(message_id, acknowledged_by):
+    return live_dtn_repository.acknowledge_message(message_id, acknowledged_by)
+
+
+def report_failure(message_id, error):
+    return live_dtn_repository.requeue_or_fail(message_id, error or "TRANSMISSION_FAILED")
