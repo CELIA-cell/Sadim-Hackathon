@@ -1,0 +1,139 @@
+.motion-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.forecast-trace {
+  stroke-dasharray: 1;
+  animation: forecast-draw .65s ease-out;
+}
+@keyframes forecast-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.nav .alert-bell-pending {
+  color: var(--warning);
+  stroke-width: 2.3;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.nav .alert-bell-pending.critical { color: var(--critical); }
+@media (prefers-reduced-motion: no-preference) {
+  .nav .alert-bell-pending { animation: alert-bell-blink 1.2s ease-in-out infinite; }
+}
+@keyframes alert-bell-blink {
+  0%, 35%, 100% { opacity: 1; }
+  60%, 75% { opacity: .3; }
+}
+
+.nav a .incoming-alert {
+  color: var(--warning);
+  border-color: currentColor;
+  animation: alert-arrival 1s ease-out 3;
+}
+.nav a .incoming-alert.critical { color: var(--critical); }
+@keyframes alert-arrival {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 38%, transparent); }
+}
+
+.scan-pass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent 90%, #e6b9f50f 98%, #e6b9f573);
+  animation: sensor-sweep .85s ease-out;
+}
+.bioscan [data-anomaly="Advisory"] { --sensor-alert: var(--warning); }
+.bioscan [data-anomaly="Critical"] { --sensor-alert: var(--critical); }
+.bioscan .sensor-point[data-anomaly] {
+  border-color: var(--sensor-alert);
+  background: var(--sensor-alert);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.bioscan .sensor-point[data-anomaly]::before { border-color: var(--sensor-alert); }
+.bioscan .sensor-point[data-anomaly].marked { outline: 1px solid var(--ink); outline-offset: 2px; }
+.bioscan .sensor-point[data-anomaly]:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sensor-finding { color: var(--sensor-alert); text-transform: uppercase; }
+@media (prefers-reduced-motion: no-preference) {
+  .sensor-point[data-anomaly] { animation: sensor-anomaly 1.2s ease-in-out infinite; }
+}
+@keyframes sensor-anomaly {
+  0%, 35%, 100% { opacity: 1; box-shadow: 0 0 6px var(--sensor-alert); }
+  60%, 75% { opacity: .48; box-shadow: none; }
+}
+@keyframes sensor-sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12%, 76% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+.relay-diagram, .relay-node { position: relative; }
+.relay-transfer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.relay-transfer::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 88%, var(--accent));
+  animation: packet-out 1.15s ease-in-out both;
+}
+.relay-transfer.returning { top: auto; bottom: -4px; }
+.relay-transfer.returning::after {
+  background: linear-gradient(90deg, var(--nominal), transparent 12%);
+  animation-name: receipt-back;
+}
+@keyframes packet-out {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(12%); }
+}
+@keyframes receipt-back {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-12%); }
+}
+.relay-receipt {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: receiver-pulse .9s ease-out 2 both;
+}
+@keyframes receiver-pulse {
+  from { opacity: .85; transform: translateX(-50%) scale(.8); }
+  to { opacity: 0; transform: translateX(-50%) scale(1.55); }
+}
+.relay-activity {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 9px;
+  font: 500 9px/1.2 var(--mono);
+  letter-spacing: .035em;
+  color: var(--accent-soft);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-pass, .relay-receipt, .relay-transfer { display: none; }
+}
