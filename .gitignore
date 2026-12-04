@@ -1,0 +1,45 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Default local scoring exports
+/scored.csv
+/temporal_predictions.csv
+
+# Temporary model writes
+/data/*.tmp
+
+# SQLite database files
+storage/*.db
+storage/*.sqlite
+storage/*.sqlite3
+storage/*.db-wal
+storage/*.db-shm
+
+# Generated processed data
+data/processed/
+
+# Dataset archive
+track3_bioastra.zip
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
