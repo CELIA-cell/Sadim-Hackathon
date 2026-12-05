@@ -1,0 +1,1038 @@
+{
+  "model_sha256": "ae84ec3cf1a9b5bf5dbf1e34e023ea84f9642c1c198e06fa8ee2a095d1c9f48b",
+  "generator_sha256": "0d0babbcd8b0fa953dad422627451088f6eec1fbb182a167691033d79fc2f031",
+  "missions": {
+    "20270117": {
+      "ridge": {
+        "delays": [
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2026-12-14 00:21:50.149581804+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.47130242825607066,
+            "hours": 6.46940289388889
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2027-01-07 10:27:09.361664226+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5914742451154529,
+            "hours": 6.2140662041666666
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "sleep_debt",
+            "start": "2027-02-06 17:02:40.128486445+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.0157251019219569,
+            "hours": 0.2888531980555556
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2027-03-07 06:32:02.776501025+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6879169755374351,
+            "hours": 5.5492287494444446
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-10 01:04:03.073993808+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.03225806451612903,
+            "hours": 16.265812779444445
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-01-10 00:35:22.343218995+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5900673400673401,
+            "hours": 6.493793550277778
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 20:44:44.381903887+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6703225806451613,
+            "hours": 6.587671693333333
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-03-05 15:52:44.933597073+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.4692387904066736,
+            "hours": 6.120851778333334
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2026-12-09 21:10:10.003474762+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.002484472049689441,
+            "hours": 68.66388792361111
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-01-05 16:41:32.191480446+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.02570093457943925,
+            "hours": 1.3910579219444446
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 08:49:37.021817588+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5456942003514939,
+            "hours": 6.756382828333333
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "systemic_drift",
+            "start": "2027-03-02 19:21:37.632957011+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6464435146443515,
+            "hours": 6.139546400555556
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-10 12:53:00.728762525+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.017241379310344827,
+            "hours": 5.283130899166667
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2027-01-10 20:04:23.464410880+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.03787878787878788,
+            "hours": 21.843482108055557
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-02-04 21:26:28.571307654+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.70267131242741,
+            "hours": 7.808730192222223
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "sleep_debt",
+            "start": "2027-03-02 16:57:03.521124510+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.019067796610169493,
+            "hours": 25.21568857638889
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-14 07:22:39.563468742+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.017931858936043037,
+            "hours": 35.205676814166665
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-01-10 17:10:48.590601559+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6903485254691689,
+            "hours": 1.319835943888889
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-02-02 10:25:34.262253669+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5347222222222222,
+            "hours": 6.823816040555555
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-06 21:19:42.634580745+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.12301255230125523,
+            "hours": 14.088157060833334
+          }
+        ],
+        "nominal_openings_per_day": 0.6942956581837929,
+        "nominal_alert_fraction": 0.011272101959041953
+      },
+      "engine": {
+        "delays": [
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2026-12-14 00:21:50.149581804+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5187637969094923,
+            "hours": 4.302736227222222
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2027-01-07 10:27:09.361664226+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6243339253996447,
+            "hours": 4.3807328708333335
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "sleep_debt",
+            "start": "2027-02-06 17:02:40.128486445+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.21782178217821782,
+            "hours": 0.20551986472222222
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2027-03-07 06:32:02.776501025+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7160859896219421,
+            "hours": 4.215895416111111
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-10 01:04:03.073993808+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.577213452299245,
+            "hours": 10.849146112777778
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-01-10 00:35:22.343218995+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6119528619528619,
+            "hours": 5.993793550277778
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 20:44:44.381903887+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7180645161290322,
+            "hours": 4.754338359999999
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-03-05 15:52:44.933597073+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5422314911366006,
+            "hours": 5.537518445
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2026-12-09 21:10:10.003474762+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.9204968944099379,
+            "hours": 1.7472212569444443
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-01-05 16:41:32.191480446+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.31697819314641745,
+            "hours": 6.30772458861111
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 08:49:37.021817588+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6186291739894552,
+            "hours": 4.006382828333334
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "systemic_drift",
+            "start": "2027-03-02 19:21:37.632957011+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.702231520223152,
+            "hours": 3.1395464005555556
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-10 12:53:00.728762525+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.16436781609195403,
+            "hours": 18.283130899166665
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2027-01-10 20:04:23.464410880+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.4628099173553719,
+            "hours": 8.010148774722222
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-02-04 21:26:28.571307654+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7398373983739838,
+            "hours": 5.475396858888889
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "sleep_debt",
+            "start": "2027-03-02 16:57:03.521124510+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.3389830508474576,
+            "hours": 0.7990219097222222
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-14 07:22:39.563468742+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.18111177525403466,
+            "hours": 21.705676814166665
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-01-10 17:10:48.590601559+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7231903485254692,
+            "hours": 1.319835943888889
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-02-02 10:25:34.262253669+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5744047619047619,
+            "hours": 4.157149373888889
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-06 21:19:42.634580745+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5732217573221757,
+            "hours": 5.838157060833334
+          }
+        ],
+        "nominal_openings_per_day": 0.22748253646977512,
+        "nominal_alert_fraction": 0.00905882062547824
+      },
+      "nominal_critical_fraction": 0.0,
+      "nominal_mae": {
+        "heart_rate_bpm": 4.059287228668912,
+        "hrv_rmssd_ms": 2.407415026079429,
+        "bp_systolic_mmhg": 2.140218996647348,
+        "bp_diastolic_mmhg": 1.2159230254146922,
+        "spo2_pct": 0.12765449764796616,
+        "core_temp_c": 0.056399090934556716
+      },
+      "rows": 161280
+    },
+    "20270819": {
+      "ridge": {
+        "delays": [
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-11 03:16:23.758117457+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.03365384615384615,
+            "hours": 13.643400522777778
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2027-01-11 21:44:43.683187636+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5850043591979076,
+            "hours": 6.837865781111112
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-02-05 18:01:24.455623295+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.017041053446940357,
+            "hours": 23.059873437777778
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-03 18:34:36.814631204+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.02852485737571312,
+            "hours": 22.339773713333337
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2026-12-12 19:46:23.900650594+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5213675213675214,
+            "hours": 6.393360930277778
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-01-09 00:05:37.841220953+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6763710223425863,
+            "hours": 6.906155216388889
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 15:34:40.837068294+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6621187800963082,
+            "hours": 1.9219897030555555
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "sleep_debt",
+            "start": "2027-03-05 06:48:03.889660516+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.01728201099764336,
+            "hours": 10.865586205277777
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-09 11:09:57.530856405+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.018847006651884702,
+            "hours": 6.834019206388889
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-01-08 01:07:44.333576215+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.02225886232481451,
+            "hours": 16.95435178416667
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-02-06 10:56:16.766667044+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.006789524733268671,
+            "hours": 54.89534259222222
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-07 03:01:57.301625928+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.02819548872180451,
+            "hours": 14.717416215
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-11 09:08:10.025221439+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.028391167192429023,
+            "hours": 8.947215216111111
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "sleep_debt",
+            "start": "2027-01-11 00:23:04.764553593+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.0125,
+            "hours": 17.865343179444444
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2027-02-07 20:14:13.382916330+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.04685099846390169,
+            "hours": 20.67961585638889
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-06 22:35:04.439462811+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.01714961561206387,
+            "hours": 19.49876681583333
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "sleep_debt",
+            "start": "2026-12-13 18:20:09.615020528+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.01689933872152829,
+            "hours": 24.24732916083333
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2027-01-11 09:40:26.666888322+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.11408977556109726,
+            "hours": 8.6592591975
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "sleep_debt",
+            "start": "2027-02-07 17:46:05.842236469+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.012594458438287154,
+            "hours": 48.64837715638889
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-03-03 23:33:47.928832810+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.64576802507837,
+            "hours": 5.686686435277777
+          }
+        ],
+        "nominal_openings_per_day": 0.6989279358294235,
+        "nominal_alert_fraction": 0.011163432308386624
+      },
+      "engine": {
+        "delays": [
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-11 03:16:23.758117457+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5160256410256411,
+            "hours": 11.476733856111112
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2027-01-11 21:44:43.683187636+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6251089799476897,
+            "hours": 4.671199114444445
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-02-05 18:01:24.455623295+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.2881487219209915,
+            "hours": 4.559873437777778
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-03 18:34:36.814631204+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.3797881010594947,
+            "hours": 7.25644038
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2026-12-12 19:46:23.900650594+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6030389363722697,
+            "hours": 3.143360930277778
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-01-09 00:05:37.841220953+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7048070412999323,
+            "hours": 4.489488549722222
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 15:34:40.837068294+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6958266452648475,
+            "hours": 1.8386563697222222
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "sleep_debt",
+            "start": "2027-03-05 06:48:03.889660516+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.2827965435978005,
+            "hours": 6.6989195386111104
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-09 11:09:57.530856405+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.2860310421286031,
+            "hours": 6.750685873055555
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-01-08 01:07:44.333576215+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.9653751030502885,
+            "hours": 3.2043517841666667
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-02-06 10:56:16.766667044+00:00",
+            "active_at_start": true,
+            "active_fraction": 1.0,
+            "hours": null
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-07 03:01:57.301625928+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.43139097744360905,
+            "hours": 8.300749548333334
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-11 09:08:10.025221439+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.38801261829652994,
+            "hours": 8.613881882777777
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "sleep_debt",
+            "start": "2027-01-11 00:23:04.764553593+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.1390625,
+            "hours": 17.865343179444444
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2027-02-07 20:14:13.382916330+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5606758832565284,
+            "hours": 8.179615856388889
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-06 22:35:04.439462811+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5286812536960378,
+            "hours": 6.748766815833334
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "sleep_debt",
+            "start": "2026-12-13 18:20:09.615020528+00:00",
+            "active_at_start": true,
+            "active_fraction": 0.5613519470977223,
+            "hours": 2.6639958275
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2027-01-11 09:40:26.666888322+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6708229426433915,
+            "hours": 8.242592530833333
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "sleep_debt",
+            "start": "2027-02-07 17:46:05.842236469+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.42989084802686817,
+            "hours": 0.4817104897222222
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-03-03 23:33:47.928832810+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6927899686520376,
+            "hours": 3.3533531019444442
+          }
+        ],
+        "nominal_openings_per_day": 0.18883316161005476,
+        "nominal_alert_fraction": 0.009707332442075325
+      },
+      "nominal_critical_fraction": 0.0,
+      "nominal_mae": {
+        "heart_rate_bpm": 4.05475146632647,
+        "hrv_rmssd_ms": 2.4197303337968608,
+        "bp_systolic_mmhg": 2.1457438923338943,
+        "bp_diastolic_mmhg": 1.2301049931997086,
+        "spo2_pct": 0.12897601420524119,
+        "core_temp_c": 0.05686372674532593
+      },
+      "rows": 161280
+    },
+    "20280527": {
+      "ridge": {
+        "delays": [
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2026-12-11 19:54:52.412725790+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.571825764596849,
+            "hours": 5.502107576111111
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "sleep_debt",
+            "start": "2027-01-10 10:59:54.348304733+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.02187120291616039,
+            "hours": 6.334903248611111
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-02-04 02:41:17.992101193+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.12579013906447534,
+            "hours": 11.561668860555557
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-04 20:18:57.186726501+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.123,
+            "hours": 13.767448131388889
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "sleep_debt",
+            "start": "2026-12-14 04:36:12.823888161+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.0079155672823219,
+            "hours": 13.146437808611111
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "sleep_debt",
+            "start": "2027-01-05 07:50:32.554140540+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.004995836802664446,
+            "hours": 9.824290516388889
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 22:37:34.516618072+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6205761316872428,
+            "hours": 5.040412050277777
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-02 01:32:22.751436790+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.032091097308488616,
+            "hours": 15.710346823055556
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "systemic_drift",
+            "start": "2026-12-14 12:30:10.634690464+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6529235382308846,
+            "hours": 5.0803792525
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-01-07 20:06:46.216003774+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.029411764705882353,
+            "hours": 21.88716222111111
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-02-03 18:19:03.437910605+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.016788321167883213,
+            "hours": 23.682378358055555
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-05 14:28:32.661816664+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.015030946065428824,
+            "hours": 3.524260606388889
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-09 12:12:35.132163095+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.13157894736842105,
+            "hours": 5.956907732222223
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-01-07 22:50:00.923920561+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6892792247122955,
+            "hours": 8.416410021944444
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-02-04 11:53:26.502461014+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5032051282051282,
+            "hours": 5.692638205
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-03-04 04:36:43.812286787+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7149292149292149,
+            "hours": 5.4711632536111106
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2026-12-08 12:56:57.888990843+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5521653543307087,
+            "hours": 5.217253058055555
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2027-01-09 22:37:16.505256226+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.0243161094224924,
+            "hours": 19.712081873055556
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-02-08 21:12:44.767796057+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6562054208273894,
+            "hours": 7.120897834166667
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-03-02 20:14:15.310880791+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7103357472021067,
+            "hours": 4.929080310833333
+          }
+        ],
+        "nominal_openings_per_day": 0.7309211806407404,
+        "nominal_alert_fraction": 0.01153062001404316
+      },
+      "engine": {
+        "delays": [
+          {
+            "crew": "AST-01",
+            "scenario": "systemic_drift",
+            "start": "2026-12-11 19:54:52.412725790+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6283595922150139,
+            "hours": 3.002107576111111
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "sleep_debt",
+            "start": "2027-01-10 10:59:54.348304733+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.14277035236938032,
+            "hours": 54.08490324861111
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-02-04 02:41:17.992101193+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6946902654867256,
+            "hours": 10.311668860555557
+          },
+          {
+            "crew": "AST-01",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-04 20:18:57.186726501+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.475,
+            "hours": 5.184114798055555
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "sleep_debt",
+            "start": "2026-12-14 04:36:12.823888161+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.3786279683377309,
+            "hours": 2.2297711419444446
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "sleep_debt",
+            "start": "2027-01-05 07:50:32.554140540+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.1623646960865945,
+            "hours": 9.657623849722222
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "systemic_drift",
+            "start": "2027-02-05 22:37:34.516618072+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6823045267489712,
+            "hours": 4.040412050277777
+          },
+          {
+            "crew": "AST-02",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-02 01:32:22.751436790+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.3498964803312629,
+            "hours": 7.710346823055556
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "systemic_drift",
+            "start": "2026-12-14 12:30:10.634690464+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6941529235382309,
+            "hours": 4.913712585833333
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-01-07 20:06:46.216003774+00:00",
+            "active_at_start": true,
+            "active_fraction": 1.0,
+            "hours": null
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "sleep_debt",
+            "start": "2027-02-03 18:19:03.437910605+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5547445255474452,
+            "hours": 2.015711691388889
+          },
+          {
+            "crew": "AST-03",
+            "scenario": "autonomic_drift",
+            "start": "2027-03-05 14:28:32.661816664+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.47833775419982316,
+            "hours": 3.524260606388889
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "autonomic_drift",
+            "start": "2026-12-09 12:12:35.132163095+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5386513157894737,
+            "hours": 5.956907732222223
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-01-07 22:50:00.923920561+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7304663840096911,
+            "hours": 3.6664100219444444
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-02-04 11:53:26.502461014+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5267094017094017,
+            "hours": 4.859304871666667
+          },
+          {
+            "crew": "AST-04",
+            "scenario": "systemic_drift",
+            "start": "2027-03-04 04:36:43.812286787+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7277992277992278,
+            "hours": 3.6378299202777775
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2026-12-08 12:56:57.888990843+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5816929133858267,
+            "hours": 5.133919724722222
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "autonomic_drift",
+            "start": "2027-01-09 22:37:16.505256226+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.5600303951367781,
+            "hours": 7.295415206388888
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-02-08 21:12:44.767796057+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.6904422253922967,
+            "hours": 4.9542311675
+          },
+          {
+            "crew": "AST-05",
+            "scenario": "systemic_drift",
+            "start": "2027-03-02 20:14:15.310880791+00:00",
+            "active_at_start": false,
+            "active_fraction": 0.7478604344963792,
+            "hours": 2.4290803108333336
+          }
+        ],
+        "nominal_openings_per_day": 0.23389477780503692,
+        "nominal_alert_fraction": 0.012799580397100002
+      },
+      "nominal_critical_fraction": 0.0,
+      "nominal_mae": {
+        "heart_rate_bpm": 4.0611390622687376,
+        "hrv_rmssd_ms": 2.4141505074741216,
+        "bp_systolic_mmhg": 2.1592073492090704,
+        "bp_diastolic_mmhg": 1.2191534287625096,
+        "spo2_pct": 0.1290243027954852,
+        "core_temp_c": 0.05628422674791031
+      },
+      "rows": 161280
+    }
+  }
+}

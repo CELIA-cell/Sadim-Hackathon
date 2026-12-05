@@ -1,0 +1,148 @@
+{
+  "validation_scaled_mae": {
+    "personal_mean": 0.5973084364118902,
+    "context_linear": 0.4018416114678231,
+    "nonlinear": 0.3966142331092372
+  },
+  "selected": "nonlinear",
+  "targets": [
+    "heart_rate_bpm",
+    "hrv_rmssd_ms",
+    "bp_systolic_mmhg",
+    "bp_diastolic_mmhg",
+    "spo2_pct",
+    "core_temp_c"
+  ],
+  "rows": {
+    "synthetic": 525600,
+    "hackathon": 30240
+  },
+  "missing": {
+    "heart_rate_bpm": 0,
+    "hrv_rmssd_ms": 444,
+    "bp_systolic_mmhg": 0,
+    "bp_diastolic_mmhg": 0,
+    "spo2_pct": 0,
+    "core_temp_c": 0
+  },
+  "nominal_test_mae": {
+    "heart_rate_bpm": 4.024837337978564,
+    "hrv_rmssd_ms": 2.411373243572177,
+    "bp_systolic_mmhg": 2.1330242037422567,
+    "bp_diastolic_mmhg": 1.2197738853066558,
+    "spo2_pct": 0.12750807352770732,
+    "core_temp_c": 0.05726124721656963
+  },
+  "original_transfer_mae": {
+    "heart_rate_bpm": 6.883733753240671,
+    "hrv_rmssd_ms": 6.313897504562756,
+    "bp_systolic_mmhg": 3.724269187355934,
+    "bp_diastolic_mmhg": 2.0997368411880326,
+    "spo2_pct": 0.33189690538126093,
+    "core_temp_c": 0.15371168364460172
+  },
+  "thresholds": [
+    2.207748410385294,
+    2.8596865040025916
+  ],
+  "episodes": [
+    {
+      "crew": "AST-01",
+      "scenario": "systemic_drift",
+      "start": "2027-10-16 01:20:41.255125152+00:00",
+      "delay_hours": 7.905206909444445
+    },
+    {
+      "crew": "AST-01",
+      "scenario": "autonomic_drift",
+      "start": "2027-11-12 21:32:46.958409556+00:00",
+      "delay_hours": 19.453622663888886
+    },
+    {
+      "crew": "AST-02",
+      "scenario": "sleep_debt",
+      "start": "2027-10-18 12:17:28.660064692+00:00",
+      "delay_hours": 5.4587055375
+    },
+    {
+      "crew": "AST-02",
+      "scenario": "sleep_debt",
+      "start": "2027-11-11 06:13:45.868592864+00:00",
+      "delay_hours": 11.5205920575
+    },
+    {
+      "crew": "AST-03",
+      "scenario": "autonomic_drift",
+      "start": "2027-10-15 03:49:23.248076292+00:00",
+      "delay_hours": 13.843542200833335
+    },
+    {
+      "crew": "AST-03",
+      "scenario": "autonomic_drift",
+      "start": "2027-11-09 14:52:19.436647328+00:00",
+      "delay_hours": 3.1279342644444443
+    },
+    {
+      "crew": "AST-04",
+      "scenario": "autonomic_drift",
+      "start": "2027-10-13 07:06:17.258289852+00:00",
+      "delay_hours": 10.895206030555556
+    },
+    {
+      "crew": "AST-04",
+      "scenario": "sleep_debt",
+      "start": "2027-11-14 13:05:50.484167372+00:00",
+      "delay_hours": 5.235976620000001
+    },
+    {
+      "crew": "AST-05",
+      "scenario": "autonomic_drift",
+      "start": "2027-10-15 03:49:53.570797664+00:00",
+      "delay_hours": 14.335119222777777
+    },
+    {
+      "crew": "AST-05",
+      "scenario": "sleep_debt",
+      "start": "2027-11-15 06:26:35.057462360+00:00",
+      "delay_hours": 12.223595149166668
+    }
+  ],
+  "test_nominal_alert_fraction": 0.011815323955669223,
+  "test_episode_alert_fraction": 0.14095200369710173,
+  "original_last_week_mae": {
+    "historical": {
+      "heart_rate_bpm": 8.350964391146137,
+      "hrv_rmssd_ms": 4.863393879974997,
+      "bp_systolic_mmhg": 7.607821465266707,
+      "bp_diastolic_mmhg": 4.526614153854855,
+      "spo2_pct": 3.9003306112391964,
+      "core_temp_c": 1.5041018193269236
+    },
+    "synthetic": {
+      "heart_rate_bpm": 7.195758344138343,
+      "hrv_rmssd_ms": 7.293737107416559,
+      "bp_systolic_mmhg": 3.8062935984571276,
+      "bp_diastolic_mmhg": 2.1748041077181504,
+      "spo2_pct": 0.3844706410147219,
+      "core_temp_c": 0.18247400522556026
+    }
+  },
+  "outlook": {
+    "6": {
+      "brier": 0.09807172534655904,
+      "constant_brier": 0.12520205482328597
+    },
+    "12": {
+      "brier": 0.09674601984060947,
+      "constant_brier": 0.1241061052425347
+    },
+    "24": {
+      "brier": 0.09469057794640927,
+      "constant_brier": 0.12237573965107292
+    },
+    "48": {
+      "brier": 0.10246733895734386,
+      "constant_brier": 0.11985363973482549
+    }
+  }
+}
