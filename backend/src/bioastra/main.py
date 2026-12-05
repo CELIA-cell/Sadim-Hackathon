@@ -11,13 +11,10 @@ from bioastra.api.health import router as health_router
 from bioastra.api.dtn import router as dtn_router
 from bioastra.api.countermeasures import router as countermeasures_router
 from bioastra.api.inventory import router as inventory_router
-<<<<<<< HEAD
+from bioastra.api import live_dtn
 from bioastra.api.alerts import router as alert_router
 from bioastra.api.earth import router as earth_router
 from bioastra.api.simulation import router as simulation_router
-=======
-from bioastra.api import live_dtn
->>>>>>> origin/feature/member-4-clean
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
