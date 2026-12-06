@@ -1,10 +1,10 @@
- BioAstra
+**BioAstra**
 
-Autonomous crew health monitoring and delay-tolerant mission communications for deep-space habitats.**
+**Autonomous crew health monitoring and delay-tolerant mission communications for deep-space habitats.**
 
 Built for Eclipsa Hackathon ,Track 3, by a team of four, in roughly 36 hours.
 
-The problem
+**The problem**
 
 On a Mars-class mission, a medical emergency can't wait for Earth. One-way light time to Mars is up to 22 minutes,  so a round-trip consult can cost the better part of an hour , and during a solar conjunction, the link disappears entirely. A crew also can't realistically ship a human flight surgeon on every mission.
 
@@ -16,8 +16,6 @@ BioAstra is a self-contained habitat system that:
 4. Queues anything Earth needs to know on a delay-tolerant network (DTN) link that models real light-time delay and bandwidth, including total blackout.
 
 A human (the commander, or Earth Medical once the message arrives) always makes the final call. BioAstra's job is to surface the right alert at the right time with enough evidence to act on, not to replace a physician.
-
-
 
 ## Architecture
 
@@ -166,7 +164,7 @@ python stress_replay.py           # targeted perturbation / response-time checks
 - **A human always closes the loop.** The system proposes; it never dispenses medication or re-tasks the crew on its own.
 - **Respect the physics of the link.** Every DTN estimate includes real light-time delay, and a zero-bandwidth profile is a blackout, not a slow connection.
 - **Inventory is ground truth.** A countermeasure is never recommended as "available" if the stock to actually perform it isn't there.
-- **Single alert per rising edge.** Escalating an alert from Advisory to Critical re-triggers Earth notification exactly once — tested explicitly for idempotency under a replayed scan.
+- **Single alert per rising edge.** Escalating an alert from Advisory to Critical re-triggers Earth notification exactly once ,tested explicitly for idempotency under a replayed scan.
 
 ---
 
